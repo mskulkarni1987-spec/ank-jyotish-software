@@ -1323,18 +1323,11 @@ body {
     padding-top: 0 !important;
   }
 
-  /* पृष्ठ २: अधिकृत भाग्यवान रत्न व ब्रेसलेट + स्वभाव व व्यक्तिमत्त्व फलादेश */
-  #gemstoneBraceletCard {
+  /* पृष्ठ २: स्वभाव व व्यक्तिमत्त्व सविस्तर फलादेश */
+  #personalityCard, #detailedPredictionCard {
     page-break-before: always !important;
     break-before: page !important;
     margin-top: 0 !important;
-    padding-top: 0 !important;
-  }
-
-  #personalityCard, #detailedPredictionCard {
-    page-break-before: auto !important;
-    break-before: auto !important;
-    margin-top: 4px !important;
     padding-top: 0 !important;
   }
 

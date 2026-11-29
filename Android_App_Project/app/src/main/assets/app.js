@@ -1385,6 +1385,7 @@ function saveConsultancyDetails() {
 
 
 function renderGemAndBraceletDOM(mulank) {
+  if (!document.getElementById('gemstoneImg')) return;
   if (typeof KATAKKAR_DATA === 'undefined' || !KATAKKAR_DATA.gemAndBracelet) return;
   const gb = KATAKKAR_DATA.gemAndBracelet[mulank];
   if (!gb) return;
