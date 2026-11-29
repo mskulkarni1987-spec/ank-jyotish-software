@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: ank-jyotish-software
+    env: ruby
+    buildCommand: bundle install
+    startCommand: bundle exec puma
