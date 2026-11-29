@@ -1,0 +1,19 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Output and temp files
+*.log
+output_report.pdf
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Android build outputs (if built locally)
+.gradle/
+build/
+local.properties
+*.apk

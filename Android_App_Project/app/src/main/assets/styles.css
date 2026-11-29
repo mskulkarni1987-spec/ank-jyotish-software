@@ -1,0 +1,2669 @@
+/* ==========================================================================
+   अंक ज्योतिष फलादेश - वास्तुसौख्यम कन्सल्टन्सी
+   Royal Vedic Sandalwood & Gold Theme (100% Offline, High Contrast, Legible)
+   ========================================================================== */
+
+:root {
+  --bg-deep: #fbf9f4;
+  --bg-card: #ffffff;
+  --bg-card-alt: #fdfbf7;
+  --bg-input: #ffffff;
+  --border-gold: #d4af37;
+  --border-subtle: #e2d8c0;
+  --gold-primary: #b48a1c;
+  --gold-bright: #d97706;
+  --gold-light: #fef3c7;
+  --gold-glow: rgba(217, 119, 6, 0.25);
+  --maroon-primary: #7c1328;
+  --maroon-dark: #4c0a18;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --text-gold: #78350f;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #b91c1c;
+  --color-accent: #4338ca;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  --shadow-gold: 0 0 20px rgba(180, 138, 28, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Mukta', 'Nirmala UI', 'Mangal', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background: radial-gradient(circle at 50% 0%, #fffdf9 0%, #f7f2e7 60%, #eee4d1 100%) fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Header & Banner
+   ========================================================================== */
+.app-header {
+  background: linear-gradient(135deg, #4c0a18 0%, #721226 50%, #38050f 100%);
+  border-bottom: 3px solid var(--border-gold);
+  box-shadow: 0 6px 20px rgba(76, 10, 24, 0.35);
+  padding: 18px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.consultancy-logo-img {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 3px solid #ffd700;
+  box-shadow: 0 0 22px rgba(255, 215, 0, 0.6);
+  object-fit: cover;
+  background: #38050f;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.consultancy-logo-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 28px rgba(255, 215, 0, 0.85);
+}
+
+.consultancy-brand-title {
+  font-size: 2.85rem;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.8px;
+  line-height: 1.15;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 215, 0, 0.25);
+}
+
+.consultancy-brand-sub {
+  font-size: 1.08rem;
+  color: #fef08a;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  margin-top: 3px;
+}
+
+.app-title-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 215, 0, 0.18);
+  border: 1px solid #ffd700;
+  padding: 2px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: #fff;
+  margin-top: 4px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #b48a1c 0%, #d4af37 50%, #f59e0b 100%);
+  color: #ffffff;
+  font-weight: 800;
+  border: 1px solid #78350f;
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(180, 138, 28, 0.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #d4af37 0%, #ffd700 50%, #d97706 100%);
+  box-shadow: 0 6px 20px rgba(180, 138, 28, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-outline-gold {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid #ffd700;
+  color: #fef08a;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-outline-gold:hover {
+  background: rgba(255, 215, 0, 0.25);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+/* ==========================================================================
+   Navigation Tabs
+   ========================================================================== */
+.nav-bar {
+  background: #ffffff;
+  border-bottom: 2px solid #e5dcc5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 8px 0;
+  position: sticky;
+  top: 75px;
+  z-index: 90;
+}
+
+.nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.nav-tab {
+  background: #fdfbf7;
+  border: 1.5px solid #e2d8c0;
+  color: #475569;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.nav-tab:hover {
+  background: #fef3c7;
+  color: #78350f;
+  border-color: #d4af37;
+}
+
+.nav-tab.active {
+  background: linear-gradient(135deg, #7c1328 0%, #991b1b 100%);
+  border-color: #580c1e;
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(124, 19, 40, 0.3);
+}
+
+.nav-tab.active i {
+  color: #fde047;
+}
+
+
+/* ==========================================================================
+   Grid Columns & Rows (Flexbox Layout)
+   ========================================================================== */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -12px;
+  margin-right: -12px;
+  align-items: flex-start;
+}
+
+.col-md-4 {
+  flex: 0 0 35%;
+  max-width: 35%;
+  padding-left: 12px;
+  padding-right: 12px;
+  box-sizing: border-box;
+}
+
+.col-md-8 {
+  flex: 0 0 65%;
+  max-width: 65%;
+  padding-left: 12px;
+  padding-right: 12px;
+  box-sizing: border-box;
+}
+
+.col-md-6 {
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding-left: 12px;
+  padding-right: 12px;
+  box-sizing: border-box;
+}
+
+
+/* ==========================================================================
+   Main Layout & Cards
+   ========================================================================== */
+.main-wrapper {
+  max-width: 1280px;
+  margin: 35px auto 60px; /* Increased top & bottom margin */
+  padding: 0 20px;
+}
+
+.tab-pane {
+  display: none;
+}
+
+.tab-pane.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: #ffffff;
+  border: 1.5px solid #dfd4bb;
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 20px rgba(80, 50, 20, 0.06);
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+
+.card-header {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border-bottom: 2px solid #d4af37;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-header h3, .card-header h4 {
+  color: #78350f;
+  font-weight: 800;
+  font-size: 1.25rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-body {
+  padding: 24px;
+}
+
+/* ==========================================================================
+   Forms & Controls
+   ========================================================================== */
+.form-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  flex: 1;
+  min-width: 240px;
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  color: #1e293b;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #b48a1c;
+  box-shadow: 0 0 0 3px rgba(180, 138, 28, 0.2);
+}
+
+/* ==========================================================================
+   ALERT SUCCESS BANNER (Toggle - High Contrast, Saffron & Gold)
+   ========================================================================== */
+.alert-success-banner {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
+  border: 2px solid #d97706;
+  color: #78350f;
+  padding: 16px 24px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  box-shadow: 0 4px 18px rgba(217, 119, 6, 0.22);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.alert-success-banner i {
+  color: #ea580c;
+  font-size: 1.4rem;
+}
+
+/* ==========================================================================
+   Summary Badges Grid
+   ========================================================================== */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.summary-badge-card {
+  background: #ffffff;
+  border: 1.5px solid #d4af37;
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(180, 138, 28, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.summary-badge-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(180, 138, 28, 0.2);
+}
+
+.badge-label {
+  font-size: 0.85rem;
+  color: #78350f;
+  font-weight: 700;
+}
+
+.badge-val {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #8b1538;
+  margin: 4px 0;
+}
+
+.badge-sub {
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Lo Shu Grid 3x3 Perfect Square Visual (No Cell Overflow)
+   ========================================================================== */
+.loshu-wrapper {
+  background: #ffffff;
+  border: 2px solid #dfd4bb;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.loshu-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    grid-template-rows: repeat(3, 1fr) !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    border: 2.5px solid #8b1538 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 12px rgba(139, 21, 56, 0.08) !important;
+    width: 220px !important;
+    height: 220px !important;
+    max-width: 100% !important;
+    aspect-ratio: 1 !important;
+    margin: 10px auto !important;
+    gap: 5px !important;
+    padding: 6px !important;
+  }
+
+  .loshu-cell {
+    background: #ffffff !important;
+    border: 1.5px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+    padding: 3px !important;
+    width: 100% !important;
+    height: 100% !important;
+    transition: all 0.2s ease;
+  }
+
+  .loshu-cell.active {
+    background: #fffbeb !important;
+    border: 1.5px solid #d97706 !important;
+  }
+
+  .loshu-cell.empty {
+    background: #f8fafc !important;
+    border: 1.5px dashed #cbd5e1 !important;
+  }
+
+  .loshu-digit {
+    color: #8b1538 !important;
+    font-size: 1.35rem !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+  }
+
+  .loshu-ref {
+    position: absolute !important;
+    top: 3px !important;
+    right: 5px !important;
+    color: #94a3b8 !important;
+    font-size: 0.65rem !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+  }
+
+  .loshu-tag {
+    font-size: 0.6rem !important;
+    font-weight: 700 !important;
+    color: #b45309 !important;
+    line-height: 1 !important;
+    margin-top: 3px !important;
+    white-space: nowrap !important;
+  }
+
+  .loshu-cell.empty .loshu-digit {
+    color: #cbd5e1 !important;
+    font-size: 1.35rem !important;
+    font-weight: 600 !important;
+  }
+
+  .loshu-tag.empty-tag {
+    color: #94a3b8 !important;
+    font-weight: 500 !important;
+  }
+
+
+/* ==========================================================================
+   Planes & Remedies
+   ========================================================================== */
+.plane-card {
+  background: #ffffff;
+  border: 1px solid #e2d8c0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.plane-card.active {
+  border-left: 4px solid #15803d;
+  background: #f0fdf4;
+}
+
+.plane-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #1e293b;
+}
+
+.plane-bar-bg {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.plane-bar-fill {
+  height: 100%;
+  background: #15803d;
+  border-radius: 3px;
+}
+
+.remedy-item {
+  background: #fdfbf7;
+  border: 1px solid #e2d8c0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.remedy-badge {
+  background: #8b1538;
+  color: #ffffff;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.remedy-content {
+  flex: 1;
+  font-size: 0.92rem;
+  color: #334155;
+}
+
+/* ==========================================================================
+   Prediction Details Cards
+   ========================================================================== */
+.prediction-block {
+  background: #fdfbf7;
+  border-left: 4px solid #b48a1c;
+  padding: 14px 18px;
+  border-radius: 0 10px 10px 0;
+  margin-bottom: 16px;
+  color: #1e293b;
+  border-top: 1px solid #f1ece1;
+  border-right: 1px solid #f1ece1;
+  border-bottom: 1px solid #f1ece1;
+}
+
+.prediction-block h4 {
+  color: #78350f;
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lead-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.strengths-weaknesses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.sw-card {
+  background: #ffffff;
+  border: 1px solid #dfd4bb;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.sw-card h5 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sw-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sw-card ul li {
+  padding: 6px 0;
+  font-size: 0.92rem;
+  color: #334155;
+  border-bottom: 1px dashed #e2e8f0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Name Analysis Letter Tiles
+   ========================================================================== */
+.letter-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.letter-tile {
+  background: #ffffff;
+  border: 1.5px solid #d4af37;
+  border-radius: 8px;
+  padding: 8px 14px;
+  text-align: center;
+  min-width: 48px;
+  box-shadow: 0 2px 8px rgba(180, 138, 28, 0.12);
+}
+
+.letter-tile .letter {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #8b1538;
+}
+
+.letter-tile .value {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #d97706;
+}
+
+.letter-tile.space {
+  opacity: 0.4;
+  border-style: dashed;
+}
+
+.name-sum-summary {
+  background: #fffbeb;
+  border: 1.5px solid #d97706;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 1.05rem;
+  color: #78350f;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Compound Number & Study Guide Cards
+   ========================================================================== */
+.compound-card {
+  background: #ffffff;
+  border: 1.5px solid #dfd4bb;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.compound-num-badge {
+  background: linear-gradient(135deg, #7c1328 0%, #991b1b 100%);
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 800;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(124, 19, 40, 0.25);
+}
+
+.compound-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #78350f;
+  margin-bottom: 4px;
+}
+
+.compound-desc {
+  font-size: 0.92rem;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.study-card {
+  background: #ffffff;
+  border: 1.5px solid #dfd4bb;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.chapter-content {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #1e293b;
+}
+
+/* ==========================================================================
+   Modal Dialog
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 10, 15, 0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+  padding: 15px;
+}
+
+.modal-box {
+  background: #ffffff;
+  border: 2px solid #d4af37;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  color: #1e293b;
+}
+
+.modal-header {
+  padding: 18px 24px;
+  border-bottom: 1px solid #e2d8c0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffbeb;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #78350f;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: #64748b;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: #0f172a;
+}
+
+.modal-body {
+  padding: 22px 24px;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid #e2d8c0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  background: #fdfbf7;
+}
+
+/* ==========================================================================
+   Application Footer (SCREEN FOOTER - JAST MARGIN AS REQUESTED)
+   ========================================================================== */
+.app-footer {
+  background: linear-gradient(180deg, #3a0914 0%, #1f040a 100%);
+  border-top: 3px solid #d4af37;
+  padding: 45px 25px 25px;
+  color: #f1f5f9;
+  margin-top: 85px; /* Jast margin theva as requested */
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.footer-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-brand h4 {
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+.footer-brand p {
+  margin: 3px 0 0;
+  font-size: 0.95rem;
+  color: #fef08a;
+  font-weight: 600;
+}
+
+.footer-logo-thumb {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  border: 2.5px solid #ffd700;
+  background: #38050f;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.footer-info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+}
+
+.footer-page-info {
+  background: rgba(255, 215, 0, 0.2);
+  border: 1px solid #ffd700;
+  border-radius: 8px;
+  padding: 6px 16px;
+  font-weight: 700;
+  color: #fef08a;
+  font-size: 0.98rem;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.footer-bottom-bar {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin-top: 28px;
+  padding-top: 18px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
+
+
+/* ==========================================================================
+   भाग्यवान रत्न व क्रिस्टल ब्रेसलेट Styling
+   ========================================================================== */
+.gem-bracelet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 22px;
+  margin-top: 10px;
+}
+
+.gem-card {
+  background: #ffffff;
+  border: 2px solid #dfd4bb;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(124, 19, 40, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.gem-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(180, 138, 28, 0.2);
+  border-color: #b48a1c;
+}
+
+.gem-card-header {
+  background: linear-gradient(135deg, #7c1328 0%, #991b1b 100%);
+  color: #ffffff;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gem-card-header h4 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gem-card-header .gem-type-badge {
+  background: #fde047;
+  color: #78350f;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.gem-card-body {
+  padding: 18px;
+}
+
+.gem-visual-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  background: #fffdf9;
+  border: 1.5px solid #f1ece1;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.gem-img-container {
+  width: 110px;
+  height: 110px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 2px solid #d4af37;
+  border-radius: 10px;
+  padding: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gem-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gem-main-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #7c1328;
+  margin-bottom: 4px;
+}
+
+.gem-sub-title {
+  font-size: 0.9rem;
+  color: #78350f;
+  font-weight: 600;
+}
+
+.gem-specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+  font-size: 0.92rem;
+}
+
+.gem-specs-table tr {
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+.gem-specs-table td {
+  padding: 6px 8px;
+}
+
+.gem-specs-table td.spec-label {
+  font-weight: 700;
+  color: #78350f;
+  width: 38%;
+  white-space: nowrap;
+}
+
+.gem-specs-table td.spec-val {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.gem-benefits-box {
+  background: #fffbeb;
+  border: 1.5px solid #fed7aa;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.gem-benefits-box h5 {
+  margin: 0 0 8px;
+  color: #9a3412;
+  font-size: 0.95rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gem-benefits-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.gem-benefits-box ul li {
+  padding: 4px 0;
+  font-size: 0.9rem;
+  color: #334155;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+.gem-benefits-box ul li i {
+  color: #15803d;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+
+/* Component Crystal Bead Cards */
+.crystal-beads-showcase {
+  margin-top: 14px;
+  background: #fdfbf7;
+  border: 1.5px solid #e2d8c0;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.crystal-beads-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #78350f;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.crystal-beads-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.crystal-bead-item {
+  background: #ffffff;
+  border: 1.5px solid #d4af37;
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease;
+}
+
+.crystal-bead-item:hover {
+  transform: translateY(-2px);
+  border-color: #7c1328;
+}
+
+.crystal-bead-img {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 4px;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+
+.crystal-bead-name {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #7c1328;
+  line-height: 1.2;
+}
+
+.crystal-bead-desc {
+  font-size: 0.72rem;
+  color: #64748b;
+  margin-top: 2px;
+  line-height: 1.25;
+}
+
+/* ==========================================================================
+   Prominent Gemstone & Bracelet Contact Callout (शेवटी ठळक टीप)
+   ========================================================================== */
+.gemstone-contact-prominent-callout {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2.5px solid #d97706;
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-top: 28px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 4px 16px rgba(217, 119, 6, 0.16);
+}
+
+.gemstone-contact-prominent-callout .callout-icon {
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  background: linear-gradient(135deg, #8b1538 0%, #7c1328 100%);
+  color: #ffd700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: 0 4px 12px rgba(124, 19, 40, 0.35);
+  border: 2px solid #f59e0b;
+}
+
+.gemstone-contact-prominent-callout .callout-content {
+  flex: 1;
+}
+
+.gemstone-contact-prominent-callout .callout-heading {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #b45309;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gemstone-contact-prominent-callout .callout-bold-text {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #7c1328;
+  letter-spacing: 0.3px;
+  line-height: 1.35;
+}
+
+.gemstone-contact-prominent-callout .callout-sub-text {
+  font-size: 0.92rem;
+  color: #334155;
+  font-weight: 600;
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+/* Gemstone section inline banner */
+.gem-contact-banner {
+  background: #fffbeb;
+  border: 1.5px dashed #d97706;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-top: 14px;
+  text-align: center;
+  font-size: 1.05rem;
+  color: #7c1328;
+}
+
+.gem-contact-banner strong {
+  font-weight: 900;
+}
+
+/* Print Specific Notice */
+.print-special-notice {
+  text-align: center;
+  background: #fffbeb;
+  border: 1.5px solid #d97706;
+  border-radius: 6px;
+  padding: 7px 14px;
+  margin: 14px 0 10px;
+  font-size: 10.5pt;
+  color: #7c1328;
+}
+
+.print-special-notice strong {
+  font-weight: 900;
+  font-size: 11.5pt;
+  color: #7c1328;
+}
+
+
+/* ==========================================================================
+   A4 Print & PDF Export (Zero Browser Margins, No URL/Date, Strict A4)
+   ========================================================================== */
+.print-header,
+.print-footer {
+  display: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0mm !important;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 7mm 9mm 7mm 9mm;
+}
+
+@media print {
+  /* १. मूलभूत रिसेट व किमान मार्जिन */
+  html {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 9pt !important;
+    line-height: 1.34 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* स्क्रीन घटक लपवा */
+  .app-header,
+  .nav-bar,
+  .form-container,
+  .header-actions,
+  .btn-gold,
+  .btn-outline-gold,
+  #kundaliForm,
+  .no-print,
+  .app-footer,
+  .modal-backdrop,
+  .alert-success-banner {
+    display: none !important;
+  }
+
+  .main-wrapper {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* २. अचूक व सुनियोजित ४-पृष्ठ रचना (Logical 4-Page A4 Sequence) */
+
+  /* पृष्ठ १: मुख्य लेटरहेड + ११ बॅजेस + लो-शू चक्र, प्रतले व पुनरावृत्ती फलादेश */
+  #loShuCard {
+    page-break-before: auto !important;
+    break-before: auto !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  /* पृष्ठ २: अधिकृत भाग्यवान रत्न व ब्रेसलेट + स्वभाव व व्यक्तिमत्त्व फलादेश */
+  #gemstoneBraceletCard {
+    page-break-before: always !important;
+    break-before: page !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  #personalityCard, #detailedPredictionCard {
+    page-break-before: auto !important;
+    break-before: auto !important;
+    margin-top: 4px !important;
+    padding-top: 0 !important;
+  }
+
+  /* पृष्ठ ३: खाल्डियन नामांक विश्लेषण + मोबाईल अंकशास्त्र */
+  #nameAndCompoundCard {
+    page-break-before: always !important;
+    break-before: page !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  #mobileNumerologyCard {
+    page-break-before: auto !important;
+    break-before: auto !important;
+    margin-top: 4px !important;
+    padding-top: 0 !important;
+  }
+
+  /* पृष्ठ ४: चालू व पुढील ३ वर्षांचे वर्षफळ + करिअर/वित्त/आरोग्य/विवाह फलादेश + सल्ला व फुटर */
+  #personalYearCard {
+    page-break-before: always !important;
+    break-before: page !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  #forecastCard {
+    page-break-before: auto !important;
+    break-before: auto !important;
+    margin-top: 4px !important;
+    padding-top: 0 !important;
+  }
+
+  /* ३. अनावश्यक रिकाम्या जागा कमी करणे (Tight & Compact Card Styling) */
+  .card {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 5px !important;
+    box-shadow: none !important;
+    margin-bottom: 5px !important;
+    padding: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .card-header {
+    background: #f8fafc !important;
+    color: #8b1538 !important;
+    border-bottom: 1.5px solid #8b1538 !important;
+    padding: 3px 6px !important;
+    margin: 0 !important;
+  }
+
+  .card-header h3, .card-header h4 {
+    color: #8b1538 !important;
+    font-size: 9.2pt !important;
+    margin: 0 !important;
+    font-weight: 800 !important;
+  }
+
+  .card-body {
+    padding: 5px 6px !important;
+  }
+
+  /* ऑफिशियल लेटरहेड */
+  .print-header {
+    display: block !important;
+    border-bottom: 1.8px solid #8b1538 !important;
+    padding-bottom: 3px !important;
+    margin-bottom: 4px !important;
+    margin-top: 0 !important;
+  }
+
+  .print-header-top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    text-align: center !important;
+  }
+
+  .print-logo {
+    width: 52px !important;
+    height: 52px !important;
+    object-fit: contain !important;
+  }
+
+  .print-firm-details h1 {
+    font-size: 18pt !important;
+    margin: 0 !important;
+    color: #8b1538 !important;
+    font-weight: 900 !important;
+    line-height: 1.1 !important;
+  }
+
+  .print-tagline {
+    font-size: 8.5pt !important;
+    color: #334155 !important;
+    margin: 1px 0 !important;
+    font-weight: 700 !important;
+  }
+
+  .print-contacts {
+    font-size: 8pt !important;
+    color: #475569 !important;
+  }
+
+  .print-report-bar {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 2.5px 6px !important;
+    margin-top: 3px !important;
+    border-radius: 4px !important;
+    font-weight: 700 !important;
+    font-size: 9pt !important;
+    color: #1e293b !important;
+  }
+
+  /* कॉम्पॅक्ट ११ बॅजेस ग्रिड (२ सुबक ओळी) */
+  .summary-grid {
+    display: grid !important;
+    grid-template-columns: repeat(6, 1fr) !important;
+    gap: 3.5px !important;
+    margin-bottom: 5px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .summary-badge-card {
+    background: #f8fafc !important;
+    border: 1px solid #8b1538 !important;
+    color: #111111 !important;
+    padding: 2px 2px !important;
+    border-radius: 4px !important;
+    text-align: center !important;
+  }
+
+  .badge-label {
+    font-size: 7.5pt !important;
+    color: #78350f !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+  }
+
+  .badge-val {
+    color: #8b1538 !important;
+    font-size: 10pt !important;
+    font-weight: 800 !important;
+    margin: 1px 0 !important;
+    line-height: 1.1 !important;
+  }
+
+  .badge-sub {
+    font-size: 6.8pt !important;
+    color: #64748b !important;
+  }
+
+  /* लो-शू चक्र ३x३ व प्रतले कॉम्पॅक्ट */
+  .row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    margin-left: -3px !important;
+    margin-right: -3px !important;
+    align-items: flex-start !important;
+  }
+
+  .col-md-4 {
+    flex: 0 0 31% !important;
+    max-width: 31% !important;
+    padding: 0 3px !important;
+  }
+
+  .col-md-8 {
+    flex: 0 0 69% !important;
+    max-width: 69% !important;
+    padding: 0 3px !important;
+  }
+
+  .loshu-wrapper {
+    padding: 3px !important;
+    border: 1px solid #e2e8f0 !important;
+    margin-bottom: 2px !important;
+  }
+
+  .loshu-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    grid-template-rows: repeat(3, 1fr) !important;
+    background: #ffffff !important;
+    border: 1.6px solid #8b1538 !important;
+    border-radius: 4px !important;
+    width: 120px !important;
+    height: 120px !important;
+    max-width: 120px !important;
+    aspect-ratio: 1 !important;
+    margin: 2px auto !important;
+    gap: 2px !important;
+    padding: 2px !important;
+  }
+
+  .loshu-cell {
+    border: 1px solid #cbd5e1 !important;
+    padding: 1px !important;
+  }
+
+  .loshu-digit {
+    color: #8b1538 !important;
+    font-size: 0.95rem !important;
+    font-weight: 800 !important;
+  }
+
+  .plane-card {
+    padding: 2px 4px !important;
+    margin-bottom: 1.5px !important;
+  }
+
+  .plane-header {
+    font-size: 7.5pt !important;
+  }
+
+  .plane-desc {
+    font-size: 6.8pt !important;
+    line-height: 1.1 !important;
+  }
+
+  /* लो-शू पुनरावृत्ती फलादेश ग्रिड */
+  .repeated-numbers-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 4px !important;
+    margin-top: 3px !important;
+  }
+
+  .repeated-card {
+    padding: 3.5px 5px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #f8fafc !important;
+    border-radius: 4px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .repeated-card-header {
+    margin-bottom: 2px !important;
+    gap: 4px !important;
+  }
+
+  .repeated-num-badge {
+    font-size: 7pt !important;
+    padding: 1px 4px !important;
+  }
+
+  .repeated-title {
+    font-size: 7.8pt !important;
+    color: #8b1538 !important;
+    font-weight: 700 !important;
+  }
+
+  .repeated-pred-text {
+    font-size: 7.4pt !important;
+    color: #1e293b !important;
+    line-height: 1.2 !important;
+  }
+
+  /* रत्न व क्रिस्टल ब्रेसलेट (पृष्ठ २) */
+  .gem-bracelet-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .gem-card {
+    padding: 5px 6px !important;
+    border: 1.2px solid #cbd5e1 !important;
+    border-radius: 5px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .gem-card-header h4 {
+    font-size: 9.5pt !important;
+    margin-bottom: 2px !important;
+  }
+
+  .gem-specs-table td {
+    padding: 1.5px 3px !important;
+    font-size: 7.8pt !important;
+    line-height: 1.2 !important;
+  }
+
+  .crystal-beads-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 3px !important;
+  }
+
+  .crystal-bead-item {
+    padding: 2px 2px !important;
+  }
+
+  .crystal-bead-img {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  .gem-benefits-box {
+    padding: 3px 5px !important;
+    margin-top: 4px !important;
+  }
+
+  .gem-benefits-box h5 {
+    font-size: 8pt !important;
+    margin-bottom: 2px !important;
+  }
+
+  .gem-benefits-box ul li {
+    font-size: 7.5pt !important;
+    padding: 1px 0 !important;
+    line-height: 1.2 !important;
+  }
+
+  .gem-contact-banner {
+    padding: 5px 8px !important;
+    margin-top: 4px !important;
+    font-size: 8.5pt !important;
+  }
+
+  /* स्वभाव व प्रवृत्ती ब्लॉक्स */
+  .prediction-block {
+    background: #f8fafc !important;
+    border-left: 2.5px solid #8b1538 !important;
+    color: #0f172a !important;
+    padding: 4px 6px !important;
+    margin-bottom: 4px !important;
+    border-radius: 3px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .prediction-block h4 {
+    color: #8b1538 !important;
+    font-size: 8.5pt !important;
+    margin: 0 0 2px !important;
+    font-weight: 800 !important;
+  }
+
+  .prediction-block p, .prediction-block li {
+    font-size: 8pt !important;
+    line-height: 1.3 !important;
+    color: #1e293b !important;
+    margin-bottom: 2px !important;
+  }
+
+  .lead-text {
+    font-size: 8.2pt !important;
+  }
+
+  .strengths-weaknesses {
+    display: flex !important;
+    gap: 6px !important;
+    margin-top: 4px !important;
+  }
+
+  .sw-card {
+    flex: 1 !important;
+    padding: 4px 6px !important;
+    border-radius: 4px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .sw-card h5 {
+    font-size: 8.2pt !important;
+    margin-bottom: 2px !important;
+  }
+
+  .sw-card ul li {
+    font-size: 7.6pt !important;
+    padding: 1px 0 !important;
+    line-height: 1.2 !important;
+  }
+
+  /* खाल्डियन नामांक व संयुक्त अंक (पृष्ठ ३) */
+  .letter-tiles-wrap {
+    gap: 3px !important;
+    margin: 3px 0 !important;
+  }
+
+  .letter-tile {
+    width: 24px !important;
+    height: 28px !important;
+    border-radius: 3px !important;
+  }
+
+  .letter-tile .letter {
+    font-size: 8.5pt !important;
+  }
+
+  .letter-tile .value {
+    font-size: 7pt !important;
+  }
+
+  .name-sum-bar {
+    padding: 3px 6px !important;
+    font-size: 8.2pt !important;
+    margin: 3px 0 4px !important;
+  }
+
+  .harmony-box {
+    padding: 4px 6px !important;
+    margin-top: 3px !important;
+  }
+
+  .harmony-label {
+    font-size: 8pt !important;
+  }
+
+  .harmony-text {
+    font-size: 7.8pt !important;
+    line-height: 1.25 !important;
+  }
+
+  .native-compounds-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 4px !important;
+    margin-top: 3px !important;
+  }
+
+  .comp-box {
+    padding: 4px 5px !important;
+    border-radius: 4px !important;
+  }
+
+  .comp-head {
+    font-size: 7.5pt !important;
+  }
+
+  .comp-title {
+    font-size: 7.8pt !important;
+  }
+
+  .comp-desc {
+    font-size: 7.2pt !important;
+    line-height: 1.15 !important;
+  }
+
+  .auspicious-compound-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 4px !important;
+    margin-top: 3px !important;
+  }
+
+  .ausp-card {
+    padding: 3px 5px !important;
+    border-radius: 4px !important;
+  }
+
+  .ausp-badge {
+    font-size: 7.2pt !important;
+  }
+
+  .ausp-title {
+    font-size: 7.6pt !important;
+  }
+
+  .ausp-use {
+    font-size: 7pt !important;
+    line-height: 1.1 !important;
+  }
+
+  /* मोबाईल अंकशास्त्र (पृष्ठ ३ तळ) */
+  .mobile-stat-row {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 4px !important;
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 4px !important;
+    padding: 4px 6px !important;
+    margin-bottom: 4px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .mobile-stat-item .label {
+    font-size: 7.2pt !important;
+    color: #64748b !important;
+  }
+
+  .mobile-stat-item .val {
+    font-size: 9pt !important;
+    color: #8b1538 !important;
+    font-weight: 800 !important;
+  }
+
+  .mobile-root-badge {
+    background: #8b1538 !important;
+    color: #ffffff !important;
+    padding: 1px 6px !important;
+    border-radius: 4px !important;
+    font-size: 9.5pt !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  .mobile-harmony-text {
+    background: #f8fafc !important;
+    border-left: 2.5px solid #8b1538 !important;
+    padding: 3px 5px !important;
+    font-size: 7.6pt !important;
+    line-height: 1.2 !important;
+    color: #1e293b !important;
+  }
+
+  .mobile-prediction-grid .row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    margin-top: 3px !important;
+  }
+
+  .info-highlight-card {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 4px !important;
+    padding: 4px 5px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .info-highlight-card h5 {
+    color: #8b1538 !important;
+    font-size: 7.8pt !important;
+    margin-bottom: 2px !important;
+  }
+
+  .info-highlight-card p {
+    font-size: 7.5pt !important;
+    line-height: 1.2 !important;
+    color: #1e293b !important;
+  }
+
+  .mobile-advice-box {
+    background: #f8fafc !important;
+    border: 1px dashed #cbd5e1 !important;
+    padding: 4px 5px !important;
+    margin-top: 4px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .advice-content .advice-head {
+    font-size: 7.8pt !important;
+    color: #8b1538 !important;
+    margin-bottom: 2px !important;
+  }
+
+  .advice-content p {
+    font-size: 7.5pt !important;
+    line-height: 1.2 !important;
+    color: #1e293b !important;
+  }
+
+  /* वर्षफळ व करिअर/वित्त/आरोग्य फलादेश (पृष्ठ ४) */
+  .py-badge-banner {
+    padding: 4px 8px !important;
+    margin-bottom: 4px !important;
+    gap: 8px !important;
+  }
+
+  .py-number {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 1.35rem !important;
+  }
+
+  .py-theme-badge {
+    font-size: 9pt !important;
+  }
+
+  .mini-py-card {
+    padding: 3px 5px !important;
+    margin-bottom: 3px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .mini-py-year {
+    font-size: 8pt !important;
+  }
+
+  .mini-py-badge {
+    font-size: 7.5pt !important;
+  }
+
+  .mini-py-theme {
+    font-size: 7.2pt !important;
+    line-height: 1.15 !important;
+  }
+
+  /* जीवन दिशा २x२ ग्रिड */
+  #forecastCard .row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+  }
+
+  #forecastCard .col-md-6 {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+    padding: 2px 3px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* प्रिंट फुटर */
+  .print-footer {
+    display: block !important;
+    border-top: 1.5px solid #8b1538 !important;
+    padding-top: 4px !important;
+    margin-top: 6px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-footer-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  .print-signature-box {
+    border-top: 1px dashed #64748b !important;
+    margin-top: 10px !important;
+    padding-top: 2px !important;
+    font-size: 7.5pt !important;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .col-md-4, .col-md-6, .col-md-8 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .header-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .logo-area {
+    flex-direction: column;
+  }
+
+  .consultancy-brand-title {
+    font-size: 2.1rem;
+  }
+}
+
+
+/* ==========================================================================
+   Report Name Analysis, Compound Numbers & Personal Year Cards Styling
+   ========================================================================== */
+.letter-tiles-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.name-sum-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fdf8f6;
+  border-left: 4px solid #8b1538;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 10.2pt;
+  font-weight: 700;
+  margin: 6px 0 10px;
+}
+
+.harmony-box {
+  background: #f8fafc;
+  border: 1.2px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-top: 6px;
+}
+
+.harmony-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.harmony-label {
+  font-weight: 800;
+  color: #1e293b;
+  font-size: 9.8pt;
+}
+
+.harmony-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 8.8pt;
+}
+
+.harmony-badge.badge-success {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.harmony-badge.badge-info {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+}
+
+.harmony-badge.badge-warning {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.harmony-text {
+  font-size: 9.8pt;
+  color: #334155;
+  line-height: 1.5;
+}
+
+/* Native Compound Grid (3 items: Birth, Destiny, Name) */
+.compound-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.comp-box {
+  background: #fdfdfd;
+  border: 1.2px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  display: flex;
+  flex-direction: column;
+}
+
+.comp-head {
+  font-size: 8.8pt;
+  font-weight: 800;
+  color: #64748b;
+  margin-bottom: 4px;
+  border-bottom: 1px dashed #e2e8f0;
+  padding-bottom: 4px;
+}
+
+.comp-title {
+  font-size: 10pt;
+  font-weight: 800;
+  color: #8b1538;
+  margin-bottom: 4px;
+  line-height: 1.25;
+}
+
+.comp-desc {
+  font-size: 8.8pt;
+  color: #334155;
+  line-height: 1.45;
+  margin: 0;
+  flex: 1;
+}
+
+/* Auspicious Compound Grid (4 items) */
+.auspicious-compound-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.ausp-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fffdfa;
+  border: 1.2px solid #fed7aa;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.ausp-badge {
+  background: linear-gradient(135deg, #8b1538 0%, #a21caf 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 10pt;
+  padding: 6px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.ausp-info {
+  flex: 1;
+}
+
+.ausp-title {
+  font-weight: 800;
+  color: #8b1538;
+  font-size: 9.8pt;
+}
+
+.ausp-use {
+  font-size: 8.8pt;
+  color: #475569;
+  line-height: 1.35;
+}
+
+/* Personal Year Banner */
+.py-badge-banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+  border: 1.5px solid #ca8a04;
+  border-radius: 8px;
+  padding: 14px 20px;
+  margin-bottom: 12px;
+}
+
+.py-number {
+  background: #8b1538;
+  color: #ffffff;
+  font-size: 2.2rem;
+  font-weight: 900;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(139, 21, 56, 0.3);
+  flex-shrink: 0;
+}
+
+.py-theme-wrap {
+  flex: 1;
+}
+
+.py-label {
+  font-size: 9.2pt;
+  font-weight: 800;
+  color: #854d0e;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.py-theme-wrap h4 {
+  margin: 3px 0 2px;
+  color: #713f12;
+  font-size: 12.5pt;
+  font-weight: 800;
+}
+
+/* Mini Next Years */
+.mini-py-card {
+  background: #f8fafc;
+  border: 1.2px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px 12px;
+  height: 100%;
+}
+
+.mini-py-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.mini-py-year {
+  font-weight: 800;
+  color: #8b1538;
+  font-size: 9.8pt;
+}
+
+.mini-py-badge {
+  background: #ca8a04;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 8.5pt;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.mini-py-theme {
+  font-size: 8.8pt;
+  color: #475569;
+  line-height: 1.4;
+}
+
+
+/* ==========================================================================
+   Android Mobile & Responsive Enhancements (Screen width <= 768px)
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 0;
+  }
+
+  .main-wrapper {
+    padding: 12px 10px;
+  }
+
+  .app-header {
+    padding: 12px 10px;
+  }
+
+  .header-container {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .logo-area {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .consultancy-brand-title {
+    font-size: 1.65rem;
+  }
+
+  .consultancy-brand-sub {
+    font-size: 0.85rem;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .header-actions button {
+    flex: 1 1 45%;
+    font-size: 0.85rem;
+    padding: 8px 10px;
+    justify-content: center;
+  }
+
+  /* PWA Install Button */
+  #btnInstallPwa {
+    flex: 1 1 100%;
+    background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
+    border: 2px solid #86efac;
+    color: #ffffff;
+    font-weight: 800;
+    box-shadow: 0 0 15px rgba(22, 163, 74, 0.4);
+    animation: pulseInstall 2s infinite;
+  }
+
+  @keyframes pulseInstall {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+
+  /* Form inputs on Mobile */
+  .form-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .form-group {
+    width: 100% !important;
+  }
+
+  /* Grid columns on Mobile */
+  .col-md-4, .col-md-6, .col-md-8 {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+
+  .row {
+    flex-direction: column !important;
+  }
+
+  /* Lo Shu Grid on Mobile */
+  .loshu-wrapper {
+    margin: 10px auto;
+  }
+
+  .loshu-grid {
+    max-width: 260px;
+  }
+
+  .loshu-cell {
+    height: 72px;
+  }
+
+  .cell-num {
+    font-size: 1.5rem;
+  }
+
+  /* Compound Cards Grid on Mobile (Stack 1 column) */
+  .compound-cards-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  /* Auspicious Compound Grid on Mobile */
+  .auspicious-compound-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px;
+  }
+
+  /* Personal Year Banner on Mobile */
+  .py-badge-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .py-number {
+    width: 52px;
+    height: 52px;
+    font-size: 1.8rem;
+  }
+
+  /* Strengths & Weaknesses on Mobile */
+  .strengths-weaknesses {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Gemstone & Bracelet on Mobile */
+  .gem-bracelet-grid {
+    grid-template-columns: 1fr !important;
+    gap: 15px;
+  }
+}
+
+
+/* ==========================================================================
+   नवीन ४ सविस्तर फलादेश विभाग स्टायलिंग
+   १. लो-शू अंकांच्या पुनरावृत्तीचे सखोल फलादेश (Repeated Numbers)
+   २. भाग्यांक स्वतंत्र सविस्तर फलादेश (Deep Bhagyank)
+   ३. भाग्योदयाचे वय व सुवर्ण टप्पे (Milestone & Golden Years)
+   ४. मोबाईल अंकशास्त्र संक्षिप्त फलादेश (Mobile Numerology)
+   ========================================================================== */
+
+/* १. लो-शू अंकांचे पुनरावृत्ती फलादेश ग्रिड */
+.repeated-numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.repeated-card {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1.5px solid rgba(212, 175, 55, 0.25);
+  border-radius: 10px;
+  padding: 14px;
+  transition: all 0.2s ease;
+}
+
+.repeated-card:hover {
+  border-color: var(--gold-bright);
+  background: rgba(15, 23, 42, 0.9);
+  transform: translateY(-2px);
+}
+
+.repeated-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.repeated-num-badge {
+  background: linear-gradient(135deg, #8b1538 0%, #b91c1c 100%);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.repeated-title {
+  color: var(--gold-bright);
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.repeated-pred-text {
+  color: #cbd5e1;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
+/* २. भाग्यांक स्वतंत्र सविस्तर फलादेश */
+.bhagyank-mission-box {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.35) 0%, rgba(15, 23, 42, 0.7) 100%);
+  border-left: 4px solid var(--gold-bright);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-top: 10px;
+}
+
+.mission-label {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+}
+
+.mission-text {
+  font-size: 1.05rem;
+  color: #f8fafc;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+.info-highlight-card {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 10px;
+  padding: 16px;
+  height: 100%;
+}
+
+.info-highlight-card h5 {
+  color: var(--gold-bright);
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.info-highlight-card p {
+  color: #e2e8f0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* ३. भाग्योदयाचे वय व सुवर्ण टप्पे */
+.milestone-summary-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, rgba(6, 95, 70, 0.35) 0%, rgba(15, 23, 42, 0.7) 100%);
+  border: 1.5px solid #10b981;
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.milestone-banner-icon {
+  font-size: 2.2rem;
+  color: #34d399;
+  flex-shrink: 0;
+}
+
+.milestone-banner-content .banner-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #a7f3d0;
+  margin-bottom: 4px;
+}
+
+.milestone-banner-content .banner-text {
+  font-size: 1.05rem;
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.milestone-box {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1.5px solid rgba(212, 175, 55, 0.25);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.milestone-box-head {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  margin-bottom: 12px;
+}
+
+.milestone-prime-val {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #34d399;
+}
+
+.milestone-prime-sub {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin-top: 4px;
+}
+
+.milestone-tags-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.milestone-pill {
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #fef08a;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.milestone-pill.prime-pill {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  border-color: #34d399;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}
+
+.calendar-pill {
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.calendar-pill.prime-cal-pill {
+  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+  border-color: #7dd3fc;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+}
+
+/* ४. मोबाईल अंकशास्त्र स्टायलिंग */
+.mobile-stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1.5px solid rgba(56, 189, 248, 0.3);
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+
+.mobile-stat-item .label {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.mobile-stat-item .val {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.mobile-root-badge {
+  background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
+  color: #fff;
+  padding: 2px 14px;
+  border-radius: 8px;
+  font-size: 1.35rem;
+  font-weight: 900;
+  display: inline-block;
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
+}
+
+.mobile-harmony-text {
+  background: rgba(109, 40, 217, 0.15);
+  border-left: 4px solid #8b5cf6;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: #f1f5f9;
+  line-height: 1.6;
+}
+
+.mobile-advice-box {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px dashed rgba(212, 175, 55, 0.35);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.advice-content .advice-head {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--gold-bright);
+  margin-bottom: 8px;
+}
+
+.advice-content p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
