@@ -495,6 +495,41 @@
           </div>
         </div>
 
+        <!-- Card 7: महत्त्वपूर्ण सल्ला व विशेष मार्गदर्शन (Important Advice & Remarks) -->
+        <div class="card" id="importantAdviceCard">
+          <div class="card-header" style="background: linear-gradient(135deg, #7c1328 0%, #991b1b 100%); color: #fff; padding: 10px 18px; border-bottom: 2px solid #d97706; display: flex; align-items: center; justify-content: space-between;">
+            <h3 style="margin: 0; font-size: 1.15rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px;">
+              <i class="fas fa-pen-nib text-gold"></i> महत्त्वपूर्ण सल्ला व विशेष मार्गदर्शन
+            </h3>
+            <span class="badge" style="background: #d97706; color: #fff; padding: 4px 12px; border-radius: 12px; font-size: 0.82rem; font-weight: 700;">वैयक्तिक सल्ला</span>
+          </div>
+          <div class="card-body" style="padding: 14px 18px;">
+            <!-- On-Screen Editable Textarea (screen only) -->
+            <div class="no-print mb-2">
+              <label for="astrologerAdviceInput" style="font-weight: 600; font-size: 0.9rem; color: #475569; margin-bottom: 5px; display: block;">
+                <i class="fas fa-edit text-gold"></i> येथे जातकासाठी महत्त्वपूर्ण सल्ला टाईप करा (किंवा प्रिंट काढून खालील ५ ओळींवर थेट पेनने लिहा):
+              </label>
+              <textarea id="astrologerAdviceInput" class="form-control" rows="3" placeholder="उदा. १. दररोज सकाळी सूर्याला तांब्याच्या पात्रातून अर्घ्य द्यावे.&#10;२. दर शनिवारी पिंपळाच्या झाडाजवळ तिळाच्या तेलाचा दिवा लावावा.&#10;३. महत्त्वाच्या आर्थिक व्यवहारात २ व ७ तारखा टाळाव्यात." style="width: 100%; border-radius: 6px; border: 1.5px solid #cbd5e1; padding: 8px 12px; font-size: 0.95rem; line-height: 1.5;"></textarea>
+            </div>
+
+            <!-- Printable Ruled Lines / Content for 4-5 Lines Advice -->
+            <div class="advice-ruled-container" id="adviceRuledContainer">
+              <div class="advice-typed-content" id="adviceTypedContent" style="display: none;"></div>
+              <div class="advice-ruled-lines" id="adviceRuledLines">
+                <div class="advice-line"><span class="line-num">१.</span><span class="line-space"></span></div>
+                <div class="advice-line"><span class="line-num">२.</span><span class="line-space"></span></div>
+                <div class="advice-line"><span class="line-num">३.</span><span class="line-space"></span></div>
+                <div class="advice-line"><span class="line-num">४.</span><span class="line-space"></span></div>
+                <div class="advice-line"><span class="line-num">५.</span><span class="line-space"></span></div>
+              </div>
+            </div>
+            <div class="advice-sign-row">
+              <span class="advice-note-text"><i class="fas fa-info-circle text-gold"></i> वरील सल्ला वैदिक अंकशास्त्र नियमांनुसार अधिकृत कन्सल्टन्सीद्वारे दिलेला आहे.</span>
+              <span class="advice-signature">सल्लागार स्वाक्षरी: ___________________</span>
+            </div>
+          </div>
+        </div>
+
       </div>
 
     </section>
@@ -2253,6 +2288,24 @@ document.addEventListener('DOMContentLoaded', () => {
       if (targetPane) targetPane.classList.add('active');
     });
   });
+
+  // महत्त्वपूर्ण सल्ला इनपुट सिंक (Sync Custom Astrologer Advice)
+  const adviceInput = document.getElementById('astrologerAdviceInput');
+  const typedContent = document.getElementById('adviceTypedContent');
+  const ruledLines = document.getElementById('adviceRuledLines');
+  if (adviceInput && typedContent && ruledLines) {
+    adviceInput.addEventListener('input', function() {
+      const val = this.value.trim();
+      if (val) {
+        typedContent.textContent = val;
+        typedContent.style.display = 'block';
+        ruledLines.style.display = 'none';
+      } else {
+        typedContent.style.display = 'none';
+        ruledLines.style.display = 'block';
+      }
+    });
+  }
 
   // संयुक्त अंक शोध (Compound Numbers Explorer)
   renderCompoundNumbersExplorer();

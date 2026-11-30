@@ -1030,6 +1030,114 @@ body {
 }
 
 /* ==========================================================================
+   महत्त्वपूर्ण सल्ला व विशेष मार्गदर्शन (Important Advice & Remarks)
+   ========================================================================== */
+#importantAdviceCard {
+  border: 1.5px solid #d97706;
+  border-radius: 12px;
+  background: #ffffff;
+  margin-top: 18px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(217, 119, 6, 0.12);
+}
+
+[data-theme="dark"] #importantAdviceCard {
+  background: #141f36;
+  border-color: #f59e0b;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.advice-ruled-container {
+  padding: 6px 0;
+}
+
+.advice-ruled-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.advice-line {
+  display: flex;
+  align-items: flex-end;
+  height: 30px;
+  border-bottom: 1px dashed #cbd5e1;
+  position: relative;
+}
+
+[data-theme="dark"] .advice-line {
+  border-bottom-color: #475569;
+}
+
+.advice-line .line-num {
+  font-weight: 700;
+  color: #7c1328;
+  font-size: 0.95rem;
+  width: 26px;
+  padding-bottom: 2px;
+}
+
+[data-theme="dark"] .advice-line .line-num {
+  color: #fbbf24;
+}
+
+.advice-line .line-space {
+  flex: 1;
+}
+
+.advice-typed-content {
+  white-space: pre-line;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #1e293b;
+  font-weight: 600;
+  background: rgba(245, 158, 11, 0.08);
+  border-left: 3.5px solid #d97706;
+  padding: 10px 14px;
+  border-radius: 4px;
+}
+
+[data-theme="dark"] .advice-typed-content {
+  color: #f1f5f9;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.advice-sign-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+}
+
+[data-theme="dark"] .advice-sign-row {
+  border-top-color: #334155;
+}
+
+.advice-note-text {
+  color: #64748b;
+  font-size: 0.84rem;
+}
+
+[data-theme="dark"] .advice-note-text {
+  color: #94a3b8;
+}
+
+.advice-signature {
+  font-weight: 700;
+  color: #7c1328;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+[data-theme="dark"] .advice-signature {
+  color: #fbbf24;
+}
+
+/* ==========================================================================
    भाग्यवान रत्न व क्रिस्टल ब्रेसलेट Styling
    ========================================================================== */
 .gem-bracelet-grid {
@@ -1368,12 +1476,7 @@ body {
 
 @page {
   size: A4 portrait;
-  margin: 0mm !important;
-}
-
-@page {
-  size: A4 portrait;
-  margin: 7mm 9mm 7mm 9mm;
+  margin: 6mm 8mm 6mm 8mm;
 }
 
 @media print {
@@ -1523,6 +1626,92 @@ body {
     break-before: auto !important;
     margin-top: 4px !important;
     padding-top: 0 !important;
+  }
+
+  /* पृष्ठ ४: महत्त्वपूर्ण सल्ला व विशेष मार्गदर्शन (५ ओळी) */
+  #importantAdviceCard {
+    page-break-before: auto !important;
+    break-before: auto !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-top: 5px !important;
+    margin-bottom: 5px !important;
+    border: 1.5px solid #8b1538 !important;
+    background: #ffffff !important;
+  }
+
+  #importantAdviceCard .card-header {
+    background: #f8fafc !important;
+    border-bottom: 1.5px solid #8b1538 !important;
+    padding: 3px 8px !important;
+  }
+
+  #importantAdviceCard .card-header h3 {
+    font-size: 8.8pt !important;
+    color: #8b1538 !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+  }
+
+  #importantAdviceCard .card-body {
+    padding: 4px 8px !important;
+  }
+
+  .advice-ruled-lines {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    margin: 3px 0 !important;
+  }
+
+  .advice-line {
+    display: flex !important;
+    align-items: flex-end !important;
+    height: 22px !important;
+    border-bottom: 1px dashed #94a3b8 !important;
+  }
+
+  .advice-line .line-num {
+    font-size: 8pt !important;
+    font-weight: 700 !important;
+    color: #8b1538 !important;
+    width: 20px !important;
+    padding-bottom: 2px !important;
+  }
+
+  .advice-line .line-space {
+    flex: 1 !important;
+  }
+
+  .advice-typed-content {
+    white-space: pre-line !important;
+    font-size: 8.5pt !important;
+    line-height: 1.4 !important;
+    color: #0f172a !important;
+    font-weight: 600 !important;
+    padding: 4px 6px !important;
+    background: #f8fafc !important;
+    border-left: 3px solid #8b1538 !important;
+  }
+
+  .advice-sign-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-top: 5px !important;
+    padding-top: 3px !important;
+    border-top: 1px solid #cbd5e1 !important;
+  }
+
+  .advice-note-text {
+    font-size: 7.2pt !important;
+    color: #64748b !important;
+  }
+
+  .advice-signature {
+    font-size: 8pt !important;
+    font-weight: 700 !important;
+    color: #8b1538 !important;
   }
 
   /* ३. अनावश्यक रिकाम्या जागा कमी करणे (Tight & Compact Card Styling) */

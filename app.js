@@ -373,6 +373,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // महत्त्वपूर्ण सल्ला इनपुट सिंक (Sync Custom Astrologer Advice)
+  const adviceInput = document.getElementById('astrologerAdviceInput');
+  const typedContent = document.getElementById('adviceTypedContent');
+  const ruledLines = document.getElementById('adviceRuledLines');
+  if (adviceInput && typedContent && ruledLines) {
+    adviceInput.addEventListener('input', function() {
+      const val = this.value.trim();
+      if (val) {
+        typedContent.textContent = val;
+        typedContent.style.display = 'block';
+        ruledLines.style.display = 'none';
+      } else {
+        typedContent.style.display = 'none';
+        ruledLines.style.display = 'block';
+      }
+    });
+  }
+
   // संयुक्त अंक शोध (Compound Numbers Explorer)
   renderCompoundNumbersExplorer();
 
