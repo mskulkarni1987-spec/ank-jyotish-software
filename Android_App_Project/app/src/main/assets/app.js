@@ -1249,14 +1249,18 @@ const DEFAULT_CONSULTANCY_CONFIG = {
   address: 'वास्तुसौख्यम कन्सल्टन्सी, मेन रोड, महाराष्ट्र',
   phone: '९६५७१९६३६६',
   email: 'vastusaukhyam@gmail.com',
-  logo: 'logo.svg'
+  logo: 'vastusaukhyam_logo.png'
 };
 
 function getConsultancyConfig() {
   try {
     const saved = localStorage.getItem('vastusaukhyam_cfg');
     if (saved) {
-      return Object.assign({}, DEFAULT_CONSULTANCY_CONFIG, JSON.parse(saved));
+      const parsed = JSON.parse(saved);
+      if (parsed.logo === 'logo.svg' || parsed.logo === 'logo.png') {
+        parsed.logo = 'vastusaukhyam_logo.png';
+      }
+      return Object.assign({}, DEFAULT_CONSULTANCY_CONFIG, parsed);
     }
   } catch (e) {
     console.error('Error reading consultancy config:', e);
@@ -1364,8 +1368,8 @@ function handleLogoUpload(event) {
 function resetConsultancyLogo() {
   const preview = document.getElementById('cfgLogoPreview');
   if (preview) {
-    preview.src = 'logo.svg';
-    preview.setAttribute('data-uploaded-logo', 'logo.svg');
+    preview.src = 'vastusaukhyam_logo.png';
+    preview.setAttribute('data-uploaded-logo', 'vastusaukhyam_logo.png');
   }
   const fileInput = document.getElementById('cfgLogoInput');
   if (fileInput) fileInput.value = '';

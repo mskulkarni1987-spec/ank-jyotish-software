@@ -14,6 +14,7 @@ const ASSETS_TO_CACHE = [
   './manifest.json',
   './logo.svg',
   './logo.png',
+  './vastusaukhyam_logo.png',
   './icon.ico',
   './icon-144.png',
   './icon-192.png',

@@ -41,7 +41,7 @@
   <header class="app-header">
     <div class="header-container">
       <div class="logo-area">
-        <img id="appLogoImg" src="logo.svg" alt="वास्तुसौख्यम कन्सल्टन्सी" class="consultancy-logo-img" onclick="openConsultancyModal()" title="लोगो किंवा माहिती बदलण्यासाठी येथे क्लिक करा">
+        <img id="appLogoImg" src="vastusaukhyam_logo.png" alt="वास्तुसौख्यम कन्सल्टन्सी" class="consultancy-logo-img" onclick="openConsultancyModal()" title="लोगो किंवा माहिती बदलण्यासाठी येथे क्लिक करा">
         <div class="logo-text">
           <div class="consultancy-brand-title" id="headerFirmName">वास्तुसौख्यम कन्सल्टन्सी</div>
           <div class="consultancy-brand-sub" id="headerTagline">वास्तुशास्त्र, अंकशास्त्र व ज्योतिष सल्ला केंद्र</div>
@@ -98,7 +98,7 @@
     <div class="print-header">
       <div class="print-header-top">
         <div class="print-logo-box">
-          <img id="printLogoImg" src="logo.svg" alt="वास्तुसौख्यम कन्सल्टन्सी" class="print-logo">
+          <img id="printLogoImg" src="vastusaukhyam_logo.png" alt="वास्तुसौख्यम कन्सल्टन्सी" class="print-logo">
         </div>
         <div class="print-firm-details">
           <h1 id="printFirmName">वास्तुसौख्यम कन्सल्टन्सी</h1>
@@ -696,7 +696,7 @@
     <div class="footer-container">
       <div class="footer-left">
         <div class="footer-brand">
-          <img id="footerLogoImg" src="logo.svg" alt="वास्तुसौख्यम कन्सल्टन्सी" class="footer-logo-thumb" onclick="openConsultancyModal()" title="लोगो बदलण्यासाठी क्लिक करा">
+          <img id="footerLogoImg" src="vastusaukhyam_logo.png" alt="वास्तुसौख्यम कन्सल्टन्सी" class="footer-logo-thumb" onclick="openConsultancyModal()" title="लोगो बदलण्यासाठी क्लिक करा">
           <div>
             <h4 id="footerFirmName">वास्तुसौख्यम कन्सल्टन्सी</h4>
             <p id="footerTagline">वास्तुशास्त्र, अंकशास्त्र व ज्योतिष सल्ला केंद्र</p>
@@ -785,7 +785,7 @@
             <i class="fas fa-image"></i> कन्सल्टन्सीचा लोगो (आपला लोगो अपलोड करा):
           </label>
           <div style="display: flex; align-items: center; gap: 18px;">
-            <img id="cfgLogoPreview" src="logo.svg" alt="लोगो प्रिव्ह्यू" style="width: 70px; height: 70px; border-radius: 50%; border: 2px solid var(--gold-bright); background: #0b1424; object-fit: cover;">
+            <img id="cfgLogoPreview" src="vastusaukhyam_logo.png" alt="लोगो प्रिव्ह्यू" style="width: 70px; height: 70px; border-radius: 50%; border: 2px solid var(--gold-bright); background: #0b1424; object-fit: cover;">
             <div>
               <input type="file" id="cfgLogoInput" accept="image/*" onchange="handleLogoUpload(event)" style="font-size: 0.88rem; color: #cbd5e1; margin-bottom: 6px;">
               <div style="display: flex; gap: 8px;">
@@ -3171,14 +3171,18 @@ const DEFAULT_CONSULTANCY_CONFIG = {
   address: 'वास्तुसौख्यम कन्सल्टन्सी, मेन रोड, महाराष्ट्र',
   phone: '९६५७१९६३६६',
   email: 'vastusaukhyam@gmail.com',
-  logo: 'logo.svg'
+  logo: 'vastusaukhyam_logo.png'
 };
 
 function getConsultancyConfig() {
   try {
     const saved = localStorage.getItem('vastusaukhyam_cfg');
     if (saved) {
-      return Object.assign({}, DEFAULT_CONSULTANCY_CONFIG, JSON.parse(saved));
+      const parsed = JSON.parse(saved);
+      if (parsed.logo === 'logo.svg' || parsed.logo === 'logo.png') {
+        parsed.logo = 'vastusaukhyam_logo.png';
+      }
+      return Object.assign({}, DEFAULT_CONSULTANCY_CONFIG, parsed);
     }
   } catch (e) {
     console.error('Error reading consultancy config:', e);
@@ -3286,8 +3290,8 @@ function handleLogoUpload(event) {
 function resetConsultancyLogo() {
   const preview = document.getElementById('cfgLogoPreview');
   if (preview) {
-    preview.src = 'logo.svg';
-    preview.setAttribute('data-uploaded-logo', 'logo.svg');
+    preview.src = 'vastusaukhyam_logo.png';
+    preview.setAttribute('data-uploaded-logo', 'vastusaukhyam_logo.png');
   }
   const fileInput = document.getElementById('cfgLogoInput');
   if (fileInput) fileInput.value = '';
