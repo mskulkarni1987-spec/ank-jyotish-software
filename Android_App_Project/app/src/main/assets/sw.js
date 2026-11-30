@@ -1,9 +1,9 @@
 // ==============================================================================
-// अंक ज्योतिष फलादेश - Service Worker (100% Offline PWA for Android & Mobile)
+// अंक ज्योतिष फलादेश - Service Worker (Network-First for Realtime Updates + 100% Offline PWA)
 // वास्तुसौख्यम कन्सल्टन्सी
 // ==============================================================================
 
-const CACHE_NAME = 'ank-jyotish-v1';
+const CACHE_NAME = 'ank-jyotish-v4';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -27,76 +27,30 @@ const ASSETS_TO_CACHE = [
   './assets/fonts/mukta_0.woff2',
   './assets/fonts/mukta_1.woff2',
   './assets/fonts/mukta_2.woff2',
-  './assets/fonts/mukta_3.woff2',
-  './assets/bracelets/bracelet_photo_1.png',
-  './assets/bracelets/bracelet_photo_2.png',
-  './assets/bracelets/bracelet_photo_3.png',
-  './assets/bracelets/bracelet_photo_4.png',
-  './assets/bracelets/bracelet_photo_5.png',
-  './assets/bracelets/bracelet_photo_6.png',
-  './assets/bracelets/bracelet_photo_7.png',
-  './assets/bracelets/bracelet_photo_8.png',
-  './assets/bracelets/bracelet_photo_9.png',
-  './assets/bracelets/bracelet_1.svg',
-  './assets/bracelets/bracelet_2.svg',
-  './assets/bracelets/bracelet_3.svg',
-  './assets/bracelets/bracelet_4.svg',
-  './assets/bracelets/bracelet_5.svg',
-  './assets/bracelets/bracelet_6.svg',
-  './assets/bracelets/bracelet_7.svg',
-  './assets/bracelets/bracelet_8.svg',
-  './assets/bracelets/bracelet_9.svg',
-  './assets/gems/gem_1.svg',
-  './assets/gems/gem_2.svg',
-  './assets/gems/gem_3.svg',
-  './assets/gems/gem_4.svg',
-  './assets/gems/gem_5.svg',
-  './assets/gems/gem_6.svg',
-  './assets/gems/gem_7.svg',
-  './assets/gems/gem_8.svg',
-  './assets/gems/gem_9.svg',
-  './assets/crystals/citrine.png',
-  './assets/crystals/pyrite.png',
-  './assets/crystals/clear_quartz.png',
-  './assets/crystals/tigereye.png',
-  './assets/crystals/sunstone.png',
-  './assets/crystals/moonstone.png',
-  './assets/crystals/rose_quartz.png',
-  './assets/crystals/amethyst.png',
-  './assets/crystals/jade.png',
-  './assets/crystals/green_aventurine.png',
-  './assets/crystals/tourmaline.png',
-  './assets/crystals/hematite.png',
-  './assets/crystals/smoky_quartz.png',
-  './assets/crystals/lapis.png',
-  './assets/crystals/carnelian.png',
-  './assets/crystals/red_jasper.png',
-  './assets/crystals/howlite.png',
-  './assets/crystals/labradorite.png',
-  './assets/crystals/malachite.png',
-  './assets/crystals/obsidian.png'
+  './assets/fonts/mukta_3.woff2'
 ];
 
-// Install: Cache all assets
+// Install: Pre-cache core assets & skip waiting immediately
 self.addEventListener('install', (event) => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log('[SW] Pre-caching offline assets...');
+      console.log('[SW] Pre-caching core assets for v4...');
       return cache.addAll(ASSETS_TO_CACHE).catch((err) => {
-        console.warn('[SW] Some assets could not be pre-cached:', err);
+        console.warn('[SW] Non-critical cache warning:', err);
       });
-    }).then(() => self.skipWaiting())
+    })
   );
 });
 
-// Activate: Clean old caches
+// Activate: Immediately purge all old versions and claim clients
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((k) => {
           if (k !== CACHE_NAME) {
-            console.log('[SW] Deleting old cache:', k);
+            console.log('[SW] Purging old cache:', k);
             return caches.delete(k);
           }
         })
@@ -105,31 +59,47 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Fetch: Cache-first, fallback to network
+// Fetch: NETWORK-FIRST strategy for HTML, JS, CSS (guarantees latest updates)
+// Cache fallback for offline usage
 self.addEventListener('fetch', (event) => {
-  // Only handle GET requests
   if (event.request.method !== 'GET') return;
 
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-      return fetch(event.request).then((networkResponse) => {
-        if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
-          return networkResponse;
+  const url = new URL(event.request.url);
+  const isCodeAsset = url.pathname.endsWith('.html') || 
+                      url.pathname.endsWith('.js') || 
+                      url.pathname.endsWith('.css') || 
+                      event.request.mode === 'navigate';
+
+  if (isCodeAsset) {
+    // Network first: always fetch latest from GitHub / Render
+    event.respondWith(
+      fetch(event.request).then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const responseToCache = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseToCache));
         }
-        const responseToCache = networkResponse.clone();
-        caches.open(CACHE_NAME).then((cache) => {
-          cache.put(event.request, responseToCache);
-        });
         return networkResponse;
       }).catch(() => {
-        // Fallback for HTML navigation
-        if (event.request.headers.get('accept') && event.request.headers.get('accept').includes('text/html')) {
-          return caches.match('./index.html');
-        }
-      });
-    })
-  );
+        // Fallback to cache if offline
+        return caches.match(event.request).then((cached) => {
+          if (cached) return cached;
+          if (event.request.mode === 'navigate') return caches.match('./index.html');
+        });
+      })
+    );
+  } else {
+    // Cache first for heavy fonts and static media
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const responseToCache = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseToCache));
+          }
+          return networkResponse;
+        });
+      })
+    );
+  }
 });

@@ -4,3 +4,4 @@ services:
     env: ruby
     buildCommand: bundle install
     startCommand: bundle exec puma
+    autoDeploy: true

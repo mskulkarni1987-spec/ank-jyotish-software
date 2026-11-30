@@ -9,13 +9,19 @@
   <link rel="stylesheet" href="assets/fonts/mukta.css">
   <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
   
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles.css">
+  <!-- Stylesheet (v4.1) -->
+  <link rel="stylesheet" href="styles.css?v=4.1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <style>
-    /* ब्राउझरची मूळ URL, तारीख, वेळ लपवण्यासाठी 0-मार्जिन नियम */
+    /* A4 प्रिंटिंगसाठी योग्य १० मिमी टॉप मार्जिन (Proper 10mm Top Margin) */
     @page {
       size: A4 portrait;
-      margin: 0mm !important;
+      margin-top: 10mm !important;
+      margin-bottom: 8mm !important;
+      margin-left: 9mm !important;
+      margin-right: 9mm !important;
     }
   </style>
   <!-- PWA & Android Mobile Meta Tags -->
@@ -3443,6 +3449,22 @@ window.addEventListener('DOMContentLoaded', function() {
     }
   } catch (e) {}
 });
+
+// जुनी कॅश नष्ट करून त्वरित नवीन अपडेट लोड करणे (Realtime Cache Invalidation)
+if ('caches' in window) {
+  caches.keys().then(function(names) {
+    names.forEach(function(name) {
+      if (name !== 'ank-jyotish-v4') {
+        caches.delete(name);
+      }
+    });
+  });
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js?v=4.1').then(function(reg) {
+    reg.update();
+  }).catch(function() {});
+}
 </script>
 </body>
 </html>

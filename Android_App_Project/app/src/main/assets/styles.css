@@ -1476,7 +1476,10 @@ body {
 
 @page {
   size: A4 portrait;
-  margin: 6mm 8mm 6mm 8mm;
+  margin-top: 10mm !important;
+  margin-bottom: 8mm !important;
+  margin-left: 9mm !important;
+  margin-right: 9mm !important;
 }
 
 @media print {
