@@ -2610,7 +2610,14 @@ body {
   }
 
   .app-header {
+    position: relative;
+    top: auto;
     padding: 12px 10px;
+  }
+
+  .nav-bar {
+    position: relative;
+    top: auto;
   }
 
   .header-container {

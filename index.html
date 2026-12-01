@@ -104,7 +104,7 @@
           <h1 id="printFirmName">वास्तुसौख्यम कन्सल्टन्सी</h1>
           <div class="print-tagline" id="printFirmTagline">वास्तुशास्त्र, अंकशास्त्र व ज्योतिष सल्ला केंद्र</div>
           <div class="print-consultant-line">
-            सल्लागार: <strong id="printConsultantName">डॉ. महेश (काका) कुलकर्णी</strong> <span class="print-consultant-deg">(M.A., B.Ed.)</span> &nbsp;|&nbsp;
+            सल्लागार: <strong id="printConsultantName">डॉ. महेश (काका) कुलकर्णी (M.A., B.Ed.)</strong> &nbsp;|&nbsp;
             <span id="printContactPhone" style="white-space: nowrap;"><i class="fas fa-phone-alt"></i> फोन: ९६५७१९६३६६</span>
           </div>
           <div class="print-contacts">
@@ -173,6 +173,11 @@
 
       <!-- Output Report Container -->
       <div id="kundaliReportOutput" style="display: block;">
+        <div class="no-print" style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
+          <button type="button" class="btn-outline-gold" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" style="font-size: 0.85rem; padding: 6px 14px;">
+            <i class="fas fa-arrow-up"></i> वर जा / नवीन माहिती टाका
+          </button>
+        </div>
         
         <!-- Live Success Alert Notification -->
         <div id="reportSuccessAlert" class="alert-success-banner" style="display: flex;">
@@ -315,7 +320,7 @@
                   गुरुजींच्या सल्ल्यानुसार व आपल्या आवश्यकतेनुसार योग्य रत्न व तुमच्या आवश्यकतेनुसार व प्रॉब्लेमनुसार योग्य ते व परिणामकारक ब्रेसलेट आम्ही बनवून देऊ.
                 </h3>
                 <p class="guru-remedy-subtext">
-                  <i class="fas fa-phone-alt text-gold"></i> विशेष मार्गदर्शन व मूळ अभिमंत्रित ब्रेसलेटसाठी संपर्क: <strong>डॉ. महेश (काका) कुलकर्णी (फोन: ९६५७१९६३६६) | वास्तुसौख्यम कन्सल्टन्सी</strong>
+                  <i class="fas fa-phone-alt text-gold"></i> विशेष मार्गदर्शन व मूळ अभिमंत्रित ब्रेसलेटसाठी संपर्क: <strong id="braceletContactInfo">डॉ. महेश (काका) कुलकर्णी (फोन: ९६५७१९६३६६) | वास्तुसौख्यम कन्सल्टन्सी</strong>
                 </p>
               </div>
             </div>
@@ -682,7 +687,7 @@
           </div>
         </div>
         <div class="pf-col pf-right">
-          <div class="pf-consultant-title"><strong>डॉ. महेश (काका) कुलकर्णी</strong> <span class="pf-deg">M.A., B.Ed.</span></div>
+          <div class="pf-consultant-title"><strong id="printFooterConsultantName">डॉ. महेश (काका) कुलकर्णी (M.A., B.Ed.)</strong></div>
           <span class="print-page-num"><i class="fas fa-file-alt text-gold"></i> अधिकृत ज्योतिषीय अहवाल</span>
         </div>
       </div>
@@ -700,7 +705,7 @@
           <div>
             <h4 id="footerFirmName">वास्तुसौख्यम कन्सल्टन्सी</h4>
             <p id="footerTagline">वास्तुशास्त्र, अंकशास्त्र व ज्योतिष सल्ला केंद्र</p>
-            <p style="color: var(--gold-bright); font-size: 0.92rem; margin: 2px 0; font-weight: 700;">सल्लागार: डॉ. महेश (काका) कुलकर्णी (M.A., B.Ed.)</p>
+            <p id="footerConsultantName" style="color: var(--gold-bright); font-size: 0.92rem; margin: 2px 0; font-weight: 700;">सल्लागार: डॉ. महेश (काका) कुलकर्णी (M.A., B.Ed.)</p>
           </div>
         </div>
       </div>
@@ -745,6 +750,13 @@
           येथे भरलेली माहिती आणि लोगो तुमच्या अहवालाच्या हेडरमध्ये (वर) आणि फूटरमध्ये (खाली) तसेच प्रिंट/PDF अहवालावर आपोआप दिसेल.
         </p>
         
+        <div class="form-group mb-3">
+          <label for="cfgConsultantName" style="color: var(--gold-bright); font-weight: 700;">
+            <i class="fas fa-user-tie"></i> तुमचे / सल्लागाराचे नाव:
+          </label>
+          <input type="text" id="cfgConsultantName" class="form-control" placeholder="उदा. श्री. राजेश पाटील" value="डॉ. महेश (काका) कुलकर्णी (M.A., B.Ed.)" required>
+        </div>
+
         <div class="form-group mb-3">
           <label for="cfgFirmName" style="color: var(--gold-bright); font-weight: 700;">
             <i class="fas fa-building"></i> कन्सल्टन्सी / संस्थेचे नाव:
@@ -2327,12 +2339,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // सुरुवातीला अहवाल लोड करा
-  generateKundaliReport();
+  // सुरुवातीला अहवाल लोड करा (स्क्रोल न करता)
+  generateKundaliReport(false);
+
+  // पहिल्यांदाच अ‍ॅप उघडल्यास स्वतःचे नाव, पत्ता, फोन व लोगो भरण्यासाठी पॉपअप दाखवा
+  try {
+    if (!localStorage.getItem('vastusaukhyam_cfg')) {
+      setTimeout(() => openConsultancyModal(), 400);
+    }
+  } catch (e) {}
 });
 
 // १. मुख्य कुंडली आणि फलादेश जनरेट करणे
-function generateKundaliReport() {
+function generateKundaliReport(shouldScroll = true) {
   try {
     if (typeof KATAKKAR_DATA === 'undefined') {
       alert('अंकशास्त्र डेटाबेस लोड होत आहे, कृपया १ सेकंद थांबा...');
@@ -2722,9 +2741,11 @@ function generateKundaliReport() {
     const reportBox = document.getElementById('kundaliReportOutput');
     if (reportBox) {
       reportBox.style.display = 'block';
-      setTimeout(() => {
-        reportBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 50);
+      if (shouldScroll) {
+        setTimeout(() => {
+          reportBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 50);
+      }
     }
   } catch (err) {
     console.error('Error generating report:', err);
@@ -3166,6 +3187,7 @@ function renderStudyGuide() {
 // ==========================================================================
 
 const DEFAULT_CONSULTANCY_CONFIG = {
+  consultantName: 'डॉ. महेश (काका) कुलकर्णी (M.A., B.Ed.)',
   firmName: 'वास्तुसौख्यम कन्सल्टन्सी',
   tagline: 'वास्तुशास्त्र, अंकशास्त्र व ज्योतिष सल्ला केंद्र',
   address: 'वास्तुसौख्यम कन्सल्टन्सी, मेन रोड, महाराष्ट्र',
@@ -3193,12 +3215,12 @@ function getConsultancyConfig() {
 function applyConsultancyConfig() {
   const cfg = getConsultancyConfig();
 
-  // Ensure official default phone & consultant
+  // Fallback only if fields are completely blank
   if (!cfg.phone || cfg.phone.includes('XXXXXXXX') || cfg.phone.includes('९८XXXX')) {
-    cfg.phone = '९६५७१९६३६६';
+    cfg.phone = DEFAULT_CONSULTANCY_CONFIG.phone;
   }
-  if (!cfg.consultantName || !cfg.consultantName.includes('महेश')) {
-    cfg.consultantName = 'डॉ. महेश (काका) कुलकर्णी (M.A., B.Ed.)';
+  if (!cfg.consultantName || !cfg.consultantName.trim()) {
+    cfg.consultantName = DEFAULT_CONSULTANCY_CONFIG.consultantName;
   }
 
   // Header Elements
@@ -3209,11 +3231,19 @@ function applyConsultancyConfig() {
   const hLogo = document.getElementById('appLogoImg');
   if (hLogo) hLogo.src = cfg.logo;
 
+  // Bracelet Contact Banner
+  const bContact = document.getElementById('braceletContactInfo');
+  if (bContact) {
+    bContact.textContent = `${cfg.consultantName} (फोन: ${cfg.phone}) | ${cfg.firmName}`;
+  }
+
   // Screen Footer Elements
   const fFirm = document.getElementById('footerFirmName');
   if (fFirm) fFirm.textContent = cfg.firmName;
   const fTagline = document.getElementById('footerTagline');
   if (fTagline) fTagline.textContent = cfg.tagline;
+  const fConsultant = document.getElementById('footerConsultantName');
+  if (fConsultant) fConsultant.textContent = `सल्लागार: ${cfg.consultantName}`;
   const fPhone = document.getElementById('footerPhone');
   if (fPhone) fPhone.innerHTML = `<i class="fas fa-phone-alt text-gold"></i> फोन / संपर्क: ${cfg.phone}`;
   const fAddr = document.getElementById('footerAddress');
@@ -3230,6 +3260,8 @@ function applyConsultancyConfig() {
   if (pFirm) pFirm.textContent = cfg.firmName;
   const pTagline = document.getElementById('printFirmTagline');
   if (pTagline) pTagline.textContent = cfg.tagline;
+  const pConsultant = document.getElementById('printConsultantName');
+  if (pConsultant) pConsultant.textContent = cfg.consultantName;
   const pPhone = document.getElementById('printContactPhone');
   if (pPhone) pPhone.innerHTML = `<i class="fas fa-phone-alt"></i> फोन: ${cfg.phone}`;
   const pAddr = document.getElementById('printContactAddress');
@@ -3237,6 +3269,8 @@ function applyConsultancyConfig() {
 
   const pfFirm = document.getElementById('printFooterFirmName');
   if (pfFirm) pfFirm.textContent = cfg.firmName;
+  const pfConsultant = document.getElementById('printFooterConsultantName');
+  if (pfConsultant) pfConsultant.textContent = cfg.consultantName;
   const pfPhone = document.getElementById('printFooterPhone');
   if (pfPhone) pfPhone.textContent = cfg.phone;
   const pfAddr = document.getElementById('printFooterAddress');
@@ -3245,6 +3279,8 @@ function applyConsultancyConfig() {
 
 function openConsultancyModal() {
   const cfg = getConsultancyConfig();
+  const elConsultant = document.getElementById('cfgConsultantName');
+  if (elConsultant) elConsultant.value = cfg.consultantName || '';
   const elFirm = document.getElementById('cfgFirmName');
   if (elFirm) elFirm.value = cfg.firmName;
   const elTag = document.getElementById('cfgTagline');
@@ -3269,6 +3305,11 @@ function openConsultancyModal() {
 function closeConsultancyModal() {
   const modal = document.getElementById('consultancyModal');
   if (modal) modal.style.display = 'none';
+  try {
+    if (!localStorage.getItem('vastusaukhyam_cfg')) {
+      localStorage.setItem('vastusaukhyam_cfg', JSON.stringify(DEFAULT_CONSULTANCY_CONFIG));
+    }
+  } catch (e) {}
 }
 
 function handleLogoUpload(event) {
@@ -3299,6 +3340,8 @@ function resetConsultancyLogo() {
 
 function saveConsultancyDetails() {
   const cfg = getConsultancyConfig();
+  const elConsultant = document.getElementById('cfgConsultantName');
+  if (elConsultant && elConsultant.value.trim()) cfg.consultantName = elConsultant.value.trim();
   const elFirm = document.getElementById('cfgFirmName');
   if (elFirm && elFirm.value.trim()) cfg.firmName = elFirm.value.trim();
   const elTag = document.getElementById('cfgTagline');
