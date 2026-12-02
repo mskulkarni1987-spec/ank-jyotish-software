@@ -3,7 +3,7 @@
 // वास्तुसौख्यम कन्सल्टन्सी
 // ==============================================================================
 
-const CACHE_NAME = 'ank-jyotish-v5';
+const CACHE_NAME = 'ank-jyotish-v6';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -25,6 +25,12 @@ const ASSETS_TO_CACHE = [
   './assets/fontawesome/webfonts/fa-regular-400.woff2',
   './assets/fontawesome/webfonts/fa-regular-400.ttf',
   './assets/fonts/mukta.css',
+  './assets/fonts/kalam.css',
+  './assets/fonts/kalam_0.woff2',
+  './assets/fonts/kalam_3.woff2',
+  './assets/fonts/kalam_5.woff2',
+  './assets/fonts/kalam_6.woff2',
+  './assets/fonts/kalam_8.woff2',
   './assets/fonts/mukta_0.woff2',
   './assets/fonts/mukta_1.woff2',
   './assets/fonts/mukta_2.woff2',

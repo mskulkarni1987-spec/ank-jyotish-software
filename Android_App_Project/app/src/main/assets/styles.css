@@ -3023,3 +3023,163 @@ body {
   line-height: 1.6;
   color: #e2e8f0;
 }
+
+/* ==========================================================================
+   हस्तलिखित अहवाल मोड (Handwriting Report Mode - Kalam Ink & Ruled Paper)
+   ========================================================================== */
+.hw-active {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%) !important;
+  color: #ffffff !important;
+  border-color: #ffd700 !important;
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.55) !important;
+}
+
+body.handwriting-mode #kundaliReportOutput,
+body.handwriting-mode #kundaliReportOutput *:not(.fas):not(.far):not(.fab):not(.fa),
+body.handwriting-mode #tabPersonalYear .card:not(.no-print),
+body.handwriting-mode #tabPersonalYear .card:not(.no-print) *:not(.fas):not(.far):not(.fab):not(.fa),
+body.handwriting-mode #tabNameAnalysis .card:not(.no-print),
+body.handwriting-mode #tabNameAnalysis .card:not(.no-print) *:not(.fas):not(.far):not(.fab):not(.fa),
+body.handwriting-mode #tabMobileAnalysis .card:not(.no-print),
+body.handwriting-mode #tabMobileAnalysis .card:not(.no-print) *:not(.fas):not(.far):not(.fab):not(.fa),
+body.handwriting-mode .print-letterhead,
+body.handwriting-mode .print-letterhead *:not(.fas):not(.far):not(.fab):not(.fa),
+body.handwriting-mode .print-footer,
+body.handwriting-mode .print-footer *:not(.fas):not(.far):not(.fab):not(.fa) {
+  font-family: 'Kalam', 'Mukta', cursive, sans-serif !important;
+  letter-spacing: 0.15px;
+}
+
+body.handwriting-mode #kundaliReportOutput .card,
+body.handwriting-mode #tabPersonalYear .card:not(.no-print),
+body.handwriting-mode #tabNameAnalysis .card:not(.no-print),
+body.handwriting-mode #tabMobileAnalysis .card:not(.no-print) {
+  background-color: #fffef6 !important;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 29px,
+    rgba(148, 163, 184, 0.22) 30px
+  ) !important;
+  border: 1.5px solid #bfa680 !important;
+  border-radius: 6px 14px 8px 12px !important;
+  box-shadow: 2px 4px 14px rgba(120, 85, 40, 0.12) !important;
+}
+
+body.handwriting-mode #kundaliReportOutput .card-header,
+body.handwriting-mode #tabPersonalYear .card:not(.no-print) .card-header,
+body.handwriting-mode #tabNameAnalysis .card:not(.no-print) .card-header {
+  background: linear-gradient(90deg, #fdf3dc 0%, #faecc8 100%) !important;
+  border-bottom: 2px dashed #8b1538 !important;
+  color: #6b1024 !important;
+}
+
+body.handwriting-mode #kundaliReportOutput .card-header h2,
+body.handwriting-mode #kundaliReportOutput .card-header h3,
+body.handwriting-mode #kundaliReportOutput h3,
+body.handwriting-mode #kundaliReportOutput h4,
+body.handwriting-mode #kundaliReportOutput h5 {
+  color: #6b1024 !important;
+  font-weight: 700 !important;
+}
+
+/* निळ्या पेनच्या शाईचा रंग (Fountain Pen Royal Blue Ink for handwritten content) */
+body.handwriting-mode #kundaliReportOutput .card-body,
+body.handwriting-mode #kundaliReportOutput .card-body p,
+body.handwriting-mode #kundaliReportOutput .card-body li,
+body.handwriting-mode #kundaliReportOutput .card-body td,
+body.handwriting-mode #kundaliReportOutput .badge-val,
+body.handwriting-mode #kundaliReportOutput .loshu-cell .cell-nums,
+body.handwriting-mode #kundaliReportOutput .plane-item,
+body.handwriting-mode #kundaliReportOutput .guru-remedy-headline {
+  color: #1a367c !important;
+}
+
+body.handwriting-mode #kundaliReportOutput .summary-badge-card {
+  background: #fffdf4 !important;
+  border: 1.5px dashed #b48a1c !important;
+  border-radius: 8px 14px 10px 12px !important;
+}
+
+body.handwriting-mode #kundaliReportOutput .badge-label {
+  color: #7c1328 !important;
+  font-weight: 700 !important;
+}
+
+body.handwriting-mode #kundaliReportOutput .badge-sub {
+  color: #64748b !important;
+}
+
+body.handwriting-mode #kundaliReportOutput .loshu-grid-box {
+  background: #fffdf5 !important;
+  border: 2px solid #6b1024 !important;
+}
+
+body.handwriting-mode #kundaliReportOutput .loshu-cell {
+  background: rgba(255, 254, 246, 0.9) !important;
+  border: 1.5px solid #947c5c !important;
+}
+
+body.handwriting-mode #kundaliReportOutput .loshu-cell.has-num .cell-nums {
+  font-size: 1.75rem !important;
+  font-weight: 700 !important;
+  color: #1a367c !important;
+}
+
+body.handwriting-mode #kundaliReportOutput #guruRemedyCard {
+  background: #fffbeb !important;
+  border: 2px dashed #9a3412 !important;
+}
+
+body.handwriting-mode #kundaliReportOutput #guruRemedyCard .card-header {
+  background: #7c1328 !important;
+  color: #ffffff !important;
+}
+
+body.handwriting-mode #kundaliReportOutput #guruRemedyCard .card-header h2 {
+  color: #ffffff !important;
+}
+
+@media print {
+  body.handwriting-mode,
+  body.handwriting-mode *:not(.fas):not(.far):not(.fab):not(.fa) {
+    font-family: 'Kalam', 'Mukta', cursive, sans-serif !important;
+  }
+
+  body.handwriting-mode #kundaliReportOutput .card {
+    background-color: #fffef7 !important;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 23px,
+      rgba(148, 163, 184, 0.25) 24px
+    ) !important;
+    border: 1.5px solid #a89070 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.handwriting-mode #kundaliReportOutput .card-body,
+  body.handwriting-mode #kundaliReportOutput .card-body p,
+  body.handwriting-mode #kundaliReportOutput .card-body li,
+  body.handwriting-mode #kundaliReportOutput .card-body td,
+  body.handwriting-mode #kundaliReportOutput .badge-val,
+  body.handwriting-mode #kundaliReportOutput .loshu-cell .cell-nums,
+  body.handwriting-mode #kundaliReportOutput .guru-remedy-headline {
+    color: #1a367c !important;
+  }
+
+  body.handwriting-mode #kundaliReportOutput .card-header h2,
+  body.handwriting-mode #kundaliReportOutput h3,
+  body.handwriting-mode #kundaliReportOutput h4,
+  body.handwriting-mode #kundaliReportOutput h5,
+  body.handwriting-mode #kundaliReportOutput .badge-label {
+    color: #6b1024 !important;
+  }
+
+  body.handwriting-mode #kundaliReportOutput #guruRemedyCard .card-header,
+  body.handwriting-mode #kundaliReportOutput #guruRemedyCard .card-header h2 {
+    background: #7c1328 !important;
+    color: #ffffff !important;
+  }
+}

@@ -7,10 +7,11 @@
   
   <!-- 100% Offline Local Fonts & Icons (No Internet or Google Required) -->
   <link rel="stylesheet" href="assets/fonts/mukta.css">
+  <link rel="stylesheet" href="assets/fonts/kalam.css">
   <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
   
-  <!-- Stylesheet (v4.1) -->
-  <link rel="stylesheet" href="styles.css?v=4.2">
+  <!-- Stylesheet (v4.3) -->
+  <link rel="stylesheet" href="styles.css?v=4.3">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -59,6 +60,9 @@
         </button>
         <button id="btnOpenConfig" class="btn-outline-gold" onclick="openConsultancyModal()" title="कन्सल्टन्सी नाव, पत्ता, फोन व लोगो बदला">
           <i class="fas fa-user-cog"></i> माहिती व लोगो संपादन
+        </button>
+        <button id="btnHandwritingToggle" class="btn-outline-gold" onclick="toggleHandwritingMode()" title="अहवाल हस्तलिखित (Handwriting) स्वरूपात पहा व प्रिंट करा">
+          <i class="fas fa-pen-fancy"></i> <span class="hw-btn-label">हस्तलिखित स्वरूप</span>
         </button>
         <button id="printReportBtn" class="btn-gold">
           <i class="fas fa-print"></i> अहवाल प्रिंट / PDF
@@ -173,7 +177,10 @@
 
       <!-- Output Report Container -->
       <div id="kundaliReportOutput" style="display: block;">
-        <div class="no-print" style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
+        <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+          <button type="button" id="btnHandwritingReportToggle" class="btn-outline-gold" onclick="toggleHandwritingMode()" style="font-size: 0.9rem; padding: 7px 16px; border-width: 2px;">
+            <i class="fas fa-pen-fancy"></i> <span class="hw-btn-label">हस्तलिखित अहवाल (Handwriting Mode)</span>
+          </button>
           <button type="button" class="btn-outline-gold" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" style="font-size: 0.85rem; padding: 6px 14px;">
             <i class="fas fa-arrow-up"></i> वर जा / नवीन माहिती टाका
           </button>
@@ -3497,18 +3504,59 @@ window.addEventListener('DOMContentLoaded', function() {
   } catch (e) {}
 });
 
+// हस्तलिखित अहवाल मोड (Handwriting Report Mode Toggle)
+function updateHandwritingButtons(isActive) {
+  const btns = [
+    document.getElementById('btnHandwritingToggle'),
+    document.getElementById('btnHandwritingReportToggle')
+  ];
+  btns.forEach(function(btn) {
+    if (!btn) return;
+    const lbl = btn.querySelector('.hw-btn-label');
+    if (isActive) {
+      btn.classList.add('hw-active');
+      if (lbl) lbl.textContent = 'हस्तलिखित स्वरूप: चालू ✓';
+    } else {
+      btn.classList.remove('hw-active');
+      if (lbl) lbl.textContent = btn.id === 'btnHandwritingReportToggle' ? 'हस्तलिखित अहवाल (Handwriting Mode)' : 'हस्तलिखित स्वरूप';
+    }
+  });
+}
+
+function toggleHandwritingMode(forceState) {
+  const body = document.body;
+  const nextState = typeof forceState === 'boolean' ? forceState : !body.classList.contains('handwriting-mode');
+  if (nextState) {
+    body.classList.add('handwriting-mode');
+  } else {
+    body.classList.remove('handwriting-mode');
+  }
+  updateHandwritingButtons(nextState);
+  try {
+    localStorage.setItem('ank_handwriting_mode', nextState ? '1' : '0');
+  } catch (e) {}
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+  try {
+    if (localStorage.getItem('ank_handwriting_mode') === '1') {
+      toggleHandwritingMode(true);
+    }
+  } catch (e) {}
+});
+
 // जुनी कॅश नष्ट करून त्वरित नवीन अपडेट लोड करणे (Realtime Cache Invalidation)
 if ('caches' in window) {
   caches.keys().then(function(names) {
     names.forEach(function(name) {
-      if (name !== 'ank-jyotish-v4') {
+      if (name !== 'ank-jyotish-v6') {
         caches.delete(name);
       }
     });
   });
 }
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js?v=4.2').then(function(reg) {
+  navigator.serviceWorker.register('./sw.js?v=4.3').then(function(reg) {
     reg.update();
   }).catch(function() {});
 }
