@@ -877,40 +877,81 @@ function renderLoShuRepeatedDOM(counts) {
   const repeatedData = (typeof KATAKKAR_DATA !== 'undefined' && KATAKKAR_DATA.loShuRepeatedNumbers) ? KATAKKAR_DATA.loShuRepeatedNumbers : null;
   if (!repeatedData) return;
 
-  const items = [];
+  const presentNums = [];
   for (let num = 1; num <= 9; num++) {
     const count = counts[num] || 0;
     if (count > 0) {
-      const freqKey = count >= 4 ? 4 : count;
-      const numFreqData = repeatedData[num] ? repeatedData[num][freqKey] : null;
-      if (numFreqData) {
-        let badgeTypeClass = 'badge-info';
-        let badgeLabel = `${count} वेळा उपस्थित`;
-        if (numFreqData.type === 'balanced') {
-          badgeTypeClass = 'badge-success';
-          badgeLabel = `${count} वेळा - सुवर्ण समतोल`;
-        } else if (numFreqData.type === 'excess') {
-          badgeTypeClass = 'badge-warning';
-          badgeLabel = `${count} वेळा - अतिरेकी प्रभाव`;
-        } else if (numFreqData.type === 'extreme') {
-          badgeTypeClass = 'badge-danger';
-          badgeLabel = `${count} वेळा - तीव्र ऊर्जा`;
-        }
-        items.push(`
-          <div class="repeated-card">
-            <div class="repeated-card-header">
-              <span class="repeated-num-badge">अंक ${num}</span>
-              <strong class="repeated-title">${numFreqData.title}</strong>
-              <span class="badge ${badgeTypeClass}">${badgeLabel}</span>
-            </div>
-            <p class="repeated-pred-text">${numFreqData.prediction}</p>
-          </div>
-        `);
-      }
+      presentNums.push({ num, count });
     }
   }
 
-  container.innerHTML = items.length ? items.join('') : '<p class="text-muted">चक्रामध्ये उपस्थित अंकांचे पुनरावृत्ती विश्लेषण उपलब्ध आहे.</p>';
+  // जास्त वेळा (पुनरावृत्ती) आलेले अंक आधी आणि जास्त संख्येनुसार क्रमाने दाखवा
+  presentNums.sort((a, b) => {
+    if (b.count !== a.count) return b.count - a.count;
+    return a.num - b.num;
+  });
+
+  const repeatedOnly = presentNums.filter(item => item.count >= 2);
+  let summaryHtml = '';
+  if (repeatedOnly.length > 0) {
+    const summaryBadges = repeatedOnly
+      .map(item => `<span class="repeated-summary-pill">अंक ${item.num} (${item.count} वेळा)</span>`)
+      .join(' ');
+    summaryHtml = `
+      <div class="repeated-summary-banner">
+        <strong><i class="fas fa-star text-gold"></i> चक्रात जास्त वेळा (पुनरावृत्ती) आलेले अंक:</strong>
+        <div class="repeated-summary-pills">${summaryBadges}</div>
+      </div>
+    `;
+  } else if (presentNums.length > 0) {
+    summaryHtml = `
+      <div class="repeated-summary-banner">
+        <strong><i class="fas fa-check-circle text-gold"></i> चक्रातील सर्व उपस्थित अंक १-१ वेळा संतुलित स्वरूपात आले आहेत.</strong>
+      </div>
+    `;
+  }
+
+  const items = [];
+  presentNums.forEach(({ num, count }) => {
+    const freqKey = count >= 4 ? 4 : count;
+    const numFreqData = repeatedData[num] ? repeatedData[num][freqKey] : null;
+    if (numFreqData) {
+      let badgeTypeClass = 'badge-info';
+      let badgeLabel = `${count} वेळा उपस्थित`;
+      if (numFreqData.type === 'balanced') {
+        badgeTypeClass = 'badge-success';
+        badgeLabel = `${count} वेळा - सुवर्ण समतोल`;
+      } else if (numFreqData.type === 'excess') {
+        badgeTypeClass = 'badge-warning';
+        badgeLabel = `${count} वेळा - अतिरेकी प्रभाव`;
+      } else if (numFreqData.type === 'extreme') {
+        badgeTypeClass = 'badge-danger';
+        badgeLabel = `${count} वेळा - तीव्र ऊर्जा`;
+      }
+
+      const careerText = (numFreqData.careerEffect || '').replace(/^करिअर व अर्थ:\s*/, '');
+      const remedyText = (numFreqData.remedyAdvice || '').replace(/^सल्ला व संतुलन:\s*/, '');
+
+      items.push(`
+        <div class="repeated-card ${count >= 2 ? 'is-repeated-highlight' : ''}">
+          <div class="repeated-card-header">
+            <span class="repeated-num-badge">अंक ${num} (${count} वेळा)</span>
+            <strong class="repeated-title">${numFreqData.title}</strong>
+            <span class="badge ${badgeTypeClass}">${badgeLabel}</span>
+          </div>
+          <div class="repeated-paragraphs">
+            <p class="repeated-pred-text"><strong>१) स्वभाव व मूळ प्रभाव:</strong> ${numFreqData.prediction}</p>
+            ${careerText ? `<p class="repeated-pred-text"><strong>२) करिअर, आर्थिक व कौटुंबिक परिणाम:</strong> ${careerText}</p>` : ''}
+            ${remedyText ? `<p class="repeated-pred-text"><strong>३) संतुलन व विशेष सल्ला:</strong> ${remedyText}</p>` : ''}
+          </div>
+        </div>
+      `);
+    }
+  });
+
+  container.innerHTML = items.length
+    ? summaryHtml + items.join('')
+    : '<p class="text-muted">चक्रामध्ये उपस्थित अंकांचे पुनरावृत्ती विश्लेषण उपलब्ध आहे.</p>';
 }
 
 

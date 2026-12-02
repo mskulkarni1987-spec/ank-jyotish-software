@@ -3,7 +3,7 @@
 // वास्तुसौख्यम कन्सल्टन्सी
 // ==============================================================================
 
-const CACHE_NAME = 'ank-jyotish-v6';
+const CACHE_NAME = 'ank-jyotish-v7';
 
 const ASSETS_TO_CACHE = [
   './',
