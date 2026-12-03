@@ -892,32 +892,32 @@ function renderLoShuRepeatedDOM(counts) {
   });
 
   const repeatedOnly = presentNums.filter(item => item.count >= 2);
-  const singleOnly = presentNums.filter(item => item.count === 1);
   let summaryHtml = '';
-  if (presentNums.length > 0) {
-    const repeatedPills = repeatedOnly.length > 0
-      ? repeatedOnly.map(item => `<span class="repeated-summary-pill">अंक ${item.num} — ${item.count} वेळा</span>`).join(' ')
-      : '<span class="repeated-summary-none">कोणताही अंक २ पेक्षा जास्त वेळा आलेला नाही</span>';
-    const singlePills = singleOnly.length > 0
-      ? singleOnly.map(item => `<span class="repeated-single-pill">अंक ${item.num} (१ वेळ)</span>`).join(' ')
-      : '';
+  if (repeatedOnly.length > 0) {
+    const repeatedPills = repeatedOnly
+      .map(item => `<span class="repeated-summary-pill">अंक ${item.num} — ${item.count} वेळा</span>`)
+      .join(' ');
     summaryHtml = `
       <div class="repeated-summary-banner">
         <div class="repeated-summary-row">
-          <strong><i class="fas fa-star text-gold"></i> चक्रात जास्त वेळा (पुनरावृत्ती) आलेले अंक:</strong>
+          <strong><i class="fas fa-star text-gold"></i> चक्रात पुनरावृत्ती (Repeated) झालेले अंक:</strong>
           <div class="repeated-summary-pills">${repeatedPills}</div>
         </div>
-        ${singlePills ? `
-        <div class="repeated-summary-row" style="margin-top: 4px;">
-          <strong><i class="fas fa-dot-circle text-gold"></i> एकदाच (१ वेळ) आलेले अंक:</strong>
-          <div class="repeated-summary-pills">${singlePills}</div>
-        </div>` : ''}
       </div>
     `;
+  } else {
+    container.innerHTML = `
+      <div class="repeated-summary-banner">
+        <div class="repeated-summary-row">
+          <strong><i class="fas fa-check-circle text-gold"></i> चक्रामध्ये कोणताही अंक २ किंवा अधिक वेळा पुनरावृत्ती (Repeated) झालेला नाही — सर्व उपस्थित अंक १-१ वेळा संतुलित स्वरूपात आले आहेत.</strong>
+        </div>
+      </div>
+    `;
+    return;
   }
 
   const items = [];
-  presentNums.forEach(({ num, count }) => {
+  repeatedOnly.forEach(({ num, count }) => {
     const freqKey = count >= 4 ? 4 : count;
     const numFreqData = repeatedData[num] ? repeatedData[num][freqKey] : null;
     if (numFreqData) {
