@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="assets/fonts/kalam.css">
   <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
   
-  <!-- Stylesheet (v4.4) -->
-  <link rel="stylesheet" href="styles.css?v=4.4">
+  <!-- Stylesheet (v4.5) -->
+  <link rel="stylesheet" href="styles.css?v=4.5">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -2914,21 +2914,26 @@ function renderLoShuRepeatedDOM(counts) {
   });
 
   const repeatedOnly = presentNums.filter(item => item.count >= 2);
+  const singleOnly = presentNums.filter(item => item.count === 1);
   let summaryHtml = '';
-  if (repeatedOnly.length > 0) {
-    const summaryBadges = repeatedOnly
-      .map(item => `<span class="repeated-summary-pill">अंक ${item.num} (${item.count} वेळा)</span>`)
-      .join(' ');
+  if (presentNums.length > 0) {
+    const repeatedPills = repeatedOnly.length > 0
+      ? repeatedOnly.map(item => `<span class="repeated-summary-pill">अंक ${item.num} — ${item.count} वेळा</span>`).join(' ')
+      : '<span class="repeated-summary-none">कोणताही अंक २ पेक्षा जास्त वेळा आलेला नाही</span>';
+    const singlePills = singleOnly.length > 0
+      ? singleOnly.map(item => `<span class="repeated-single-pill">अंक ${item.num} (१ वेळ)</span>`).join(' ')
+      : '';
     summaryHtml = `
       <div class="repeated-summary-banner">
-        <strong><i class="fas fa-star text-gold"></i> चक्रात जास्त वेळा (पुनरावृत्ती) आलेले अंक:</strong>
-        <div class="repeated-summary-pills">${summaryBadges}</div>
-      </div>
-    `;
-  } else if (presentNums.length > 0) {
-    summaryHtml = `
-      <div class="repeated-summary-banner">
-        <strong><i class="fas fa-check-circle text-gold"></i> चक्रातील सर्व उपस्थित अंक १-१ वेळा संतुलित स्वरूपात आले आहेत.</strong>
+        <div class="repeated-summary-row">
+          <strong><i class="fas fa-star text-gold"></i> चक्रात जास्त वेळा (पुनरावृत्ती) आलेले अंक:</strong>
+          <div class="repeated-summary-pills">${repeatedPills}</div>
+        </div>
+        ${singlePills ? `
+        <div class="repeated-summary-row" style="margin-top: 4px;">
+          <strong><i class="fas fa-dot-circle text-gold"></i> एकदाच (१ वेळ) आलेले अंक:</strong>
+          <div class="repeated-summary-pills">${singlePills}</div>
+        </div>` : ''}
       </div>
     `;
   }
@@ -2954,17 +2959,33 @@ function renderLoShuRepeatedDOM(counts) {
       const careerText = (numFreqData.careerEffect || '').replace(/^करिअर व अर्थ:\s*/, '');
       const remedyText = (numFreqData.remedyAdvice || '').replace(/^सल्ला व संतुलन:\s*/, '');
 
+      let comparisonHtml = '';
+      if (count >= 2 && repeatedData[num]) {
+        const d2 = repeatedData[num]['2'];
+        const d3 = repeatedData[num]['3'];
+        const d4 = repeatedData[num]['4'];
+        comparisonHtml = `
+          <p class="repeated-pred-text repeated-comp-para">
+            <strong>४) अंक ${num} च्या पुनरावृत्तीनुसार वेगवेगळे परिणाम:</strong>
+            ${d2 ? `• <em>२ वेळा:</em> ${d2.title.replace(/^.*?-\s*/, '').replace(/\)$/, '')}` : ''}
+            ${d3 ? ` | • <em>३ वेळा:</em> ${d3.title.replace(/^.*?-\s*/, '').replace(/\)$/, '')}` : ''}
+            ${d4 ? ` | • <em>४+ वेळा:</em> ${d4.title.replace(/^.*?-\s*/, '').replace(/\)$/, '')}` : ''}
+          </p>
+        `;
+      }
+
       items.push(`
         <div class="repeated-card ${count >= 2 ? 'is-repeated-highlight' : ''}">
           <div class="repeated-card-header">
-            <span class="repeated-num-badge">अंक ${num} (${count} वेळा)</span>
+            <span class="repeated-num-badge">अंक ${num} — ${count} वेळा</span>
             <strong class="repeated-title">${numFreqData.title}</strong>
             <span class="badge ${badgeTypeClass}">${badgeLabel}</span>
           </div>
           <div class="repeated-paragraphs">
-            <p class="repeated-pred-text"><strong>१) स्वभाव व मूळ प्रभाव:</strong> ${numFreqData.prediction}</p>
+            <p class="repeated-pred-text"><strong>१) स्वभाव, बुद्धिमत्ता व मूळ प्रभाव:</strong> ${numFreqData.prediction}</p>
             ${careerText ? `<p class="repeated-pred-text"><strong>२) करिअर, आर्थिक व कौटुंबिक परिणाम:</strong> ${careerText}</p>` : ''}
-            ${remedyText ? `<p class="repeated-pred-text"><strong>३) संतुलन व विशेष सल्ला:</strong> ${remedyText}</p>` : ''}
+            ${remedyText ? `<p class="repeated-pred-text"><strong>३) ऊर्जा संतुलन व विशेष सल्ला:</strong> ${remedyText}</p>` : ''}
+            ${comparisonHtml}
           </div>
         </div>
       `);
@@ -3662,14 +3683,14 @@ window.addEventListener('DOMContentLoaded', function() {
 if ('caches' in window) {
   caches.keys().then(function(names) {
     names.forEach(function(name) {
-      if (name !== 'ank-jyotish-v7') {
+      if (name !== 'ank-jyotish-v8') {
         caches.delete(name);
       }
     });
   });
 }
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js?v=4.4').then(function(reg) {
+  navigator.serviceWorker.register('./sw.js?v=4.5').then(function(reg) {
     reg.update();
   }).catch(function() {});
 }
