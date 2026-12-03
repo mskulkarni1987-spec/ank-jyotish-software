@@ -3123,7 +3123,7 @@ function buildNameCorrectionHTML(rawName, namankData, mulankSingle, bhagyankSing
   }
 
   const luckyCompounds = [10, 14, 15, 19, 21, 23, 24, 27, 32, 33, 37, 41, 42, 45, 46, 51, 55, 60];
-  const targetCompounds = luckyCompounds.filter(c => bestSingles.includes(reduceToSingle(c)));
+  const targetCompounds = luckyCompounds.filter(c => bestSingles.includes(reduceToSingleDigit(c)));
 
   const currentMatrix = compMatrix[namankData.single];
   const isFullyBalanced = currentMatrix && currentMatrix.friendly.includes(mulankSingle) && currentMatrix.friendly.includes(bhagyankSingle);
@@ -3146,7 +3146,7 @@ function buildNameCorrectionHTML(rawName, namankData, mulankSingle, bhagyankSing
     const candidates = [];
     for (let addVal = 1; addVal <= 8; addVal++) {
       const newComp = currComp + addVal;
-      const newSingle = reduceToSingle(newComp);
+      const newSingle = reduceToSingleDigit(newComp);
       if (bestSingles.includes(newSingle) || luckyCompounds.includes(newComp)) {
         const letters = chaldeanAddMap[addVal] || [];
         if (letters.length) {
@@ -3290,7 +3290,7 @@ function renderPersonalMonthDOM(personalYearNum, targetYear, targetMonth) {
   const box = document.getElementById('reportPersonalMonthBox');
   if (!box) return;
 
-  const pmSingle = reduceToSingle(personalYearNum + targetMonth);
+  const pmSingle = reduceToSingleDigit(personalYearNum + targetMonth);
   const MONTH_NAMES_MR = ['', 'जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'];
   const PM_DATA = {
     1: { planet: 'सूर्य (Sun)', theme: 'नवीन सुरुवात, पुढाकार व निर्णयक्षमता', desc: 'हा महिना नवीन कामे सुरू करण्यासाठी, प्रलंबित निर्णय घेण्यासाठी आणि नेतृत्वाची जबाबदारी स्वीकारण्यासाठी अत्यंत उत्तम आहे. आत्मविश्वास वाढेल व वरिष्ठांकडून सहकार्य मिळेल.' },
@@ -4055,14 +4055,14 @@ window.addEventListener('DOMContentLoaded', function() {
 if ('caches' in window) {
   caches.keys().then(function(names) {
     names.forEach(function(name) {
-      if (name !== 'ank-jyotish-v9') {
+      if (name !== 'ank-jyotish-v10') {
         caches.delete(name);
       }
     });
   });
 }
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js?v=4.6').then(function(reg) {
+  navigator.serviceWorker.register('./sw.js?v=4.7').then(function(reg) {
     reg.update();
   }).catch(function() {});
 }
