@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="assets/fonts/kalam.css">
   <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
   
-  <!-- Stylesheet (v4.5) -->
-  <link rel="stylesheet" href="styles.css?v=4.5">
+  <!-- Stylesheet (v4.6) -->
+  <link rel="stylesheet" href="styles.css?v=4.6">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -162,6 +162,57 @@
                   <option value="male">पुरुष (Male)</option>
                   <option value="female">स्त्री (Female)</option>
                   <option value="other">इतर</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- नवीन सुविधा: चालू व्यवसाय, व्यवसायाचे नाव, वर्ष व महिना -->
+            <div class="form-row" style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(212, 175, 55, 0.3);">
+              <div class="form-group" style="flex: 1;">
+                <label for="personBusinessType"><i class="fas fa-briefcase text-gold"></i> चालू व्यवसाय / क्षेत्र (असल्यास):</label>
+                <input type="text" id="personBusinessType" list="businessTypeSuggestions" class="form-control" placeholder="उदा. कापड दुकान, बांधकाम, मेडिकल, आयटी, नोकरी...">
+                <datalist id="businessTypeSuggestions">
+                  <option value="कापड व गारमेंट्स व्यवसाय">
+                  <option value="किराणा व सुपरमार्केट">
+                  <option value="मेडिकल व फार्मा">
+                  <option value="बांधकाम व रिअल इस्टेट">
+                  <option value="आयटी व सॉफ्टवेअर">
+                  <option value="हॉटेल व रेस्टॉरंट">
+                  <option value="शिक्षण व कोचिंग क्लास">
+                  <option value="सोनार व ज्वेलरी">
+                  <option value="शेती व कृषी उद्योग">
+                  <option value="नोकरी / शासकीय सेवा">
+                </datalist>
+              </div>
+
+              <div class="form-group" style="flex: 1.2;">
+                <label for="personBusinessName"><i class="fas fa-store text-gold"></i> चालू व्यवसायाचे / कंपनीचे नाव (असल्यास):</label>
+                <input type="text" id="personBusinessName" class="form-control" placeholder="उदा. Saukhyam Enterprises (स्पेलिंग ऊर्जेसाठी इंग्रजीत टाका)">
+                <small style="color: #94a3b8; margin-top: 4px; display: block;">
+                  <i class="fas fa-info-circle text-gold"></i> व्यवसायाचे नाव टाकल्यास नावाची ऊर्जा व करेक्शन रिपोर्टमध्ये येईल
+                </small>
+              </div>
+
+              <div class="form-group" style="flex: 0.65;">
+                <label for="reportTargetYear"><i class="fas fa-calendar text-gold"></i> वर्ष (वर्षफळ):</label>
+                <input type="number" id="reportTargetYear" class="form-control" min="1950" max="2100" value="2026">
+              </div>
+
+              <div class="form-group" style="flex: 0.8;">
+                <label for="reportTargetMonth"><i class="fas fa-calendar-day text-gold"></i> चालू महिना:</label>
+                <select id="reportTargetMonth" class="form-control">
+                  <option value="1">जानेवारी (१)</option>
+                  <option value="2">फेब्रुवारी (२)</option>
+                  <option value="3">मार्च (३)</option>
+                  <option value="4">एप्रिल (४)</option>
+                  <option value="5">मे (५)</option>
+                  <option value="6">जून (६)</option>
+                  <option value="7">जुलै (७)</option>
+                  <option value="8">ऑगस्ट (८)</option>
+                  <option value="9">सप्टेंबर (९)</option>
+                  <option value="10">ऑक्टोबर (१०)</option>
+                  <option value="11">नोव्हेंबर (११)</option>
+                  <option value="12" selected>डिसेंबर (१२)</option>
                 </select>
               </div>
             </div>
@@ -390,6 +441,7 @@
                 <span>एकल नामांक (Single Name Number): <strong id="reportNameSingleVal" style="background:#8b1538; color:#fff; padding:3px 10px; border-radius:6px; font-size:1.15rem;"></strong></span>
               </div>
               <div id="reportNameHarmonyBox" class="harmony-box"></div>
+              <div id="reportNameCorrectionBox" class="name-correction-box mt-3"></div>
             </div>
 
             <!-- विभाग २: जातकाचे मूळ संयुक्त अंक फलादेश -->
@@ -406,6 +458,18 @@
               </p>
               <div class="auspicious-compound-grid" id="reportAuspiciousCompoundGrid"></div>
             </div>
+          </div>
+        </div>
+
+        <!-- नवीन कार्ड: चालू व्यवसाय, व्यवसाय नावाची ऊर्जा व करेक्शन (Business & Business Name Energy) -->
+        <div class="card" id="businessAnalysisCard">
+          <div class="card-header">
+            <h3><i class="fas fa-store text-gold"></i> चालू व्यवसाय विश्लेषण, व्यवसायाच्या नावाची ऊर्जा व नेम करेक्शन</h3>
+            <span class="badge" style="background:#b45309; color:#fff; padding:4px 12px; border-radius:12px; font-size:0.85rem; font-weight:700;">व्यावसायिक ऊर्जा</span>
+          </div>
+          <div class="card-body">
+            <div id="reportBusinessTypeBox" class="prediction-block"></div>
+            <div id="reportBusinessNameEnergyBox" class="prediction-block mt-3"></div>
           </div>
         </div>
 
@@ -445,9 +509,15 @@
               <p id="reportPyForecast" class="lead-text" style="font-size: 10.2pt; line-height: 1.55; text-align: justify;"></p>
             </div>
 
+            <!-- चालू वैयक्तिक महिना फलादेश (Current Personal Month) -->
+            <div class="prediction-block mt-3" id="reportPersonalMonthSection">
+              <h4><i class="fas fa-calendar-day text-gold"></i> चालू महिन्याचे वैयक्तिक मासिक फल (Personal Month Forecast):</h4>
+              <div id="reportPersonalMonthBox"></div>
+            </div>
+
             <!-- Next 3 Years Outlook -->
             <div class="prediction-block mt-3">
-              <h4><i class="fas fa-forward text-gold"></i> पुढील ३ वर्षांचे भविष्यवेध (Future 3 Years Glance):</h4>
+              <h4><i class="fas fa-forward text-gold"></i> पुढील ३ वर्षांचे सविस्तर भविष्यवेध (Next 3 Years Forecast):</h4>
               <div class="row" id="reportPyNextYearsGrid"></div>
             </div>
           </div>
@@ -510,6 +580,17 @@
 
 
 
+          </div>
+        </div>
+
+        <!-- नवीन कार्ड: लकी घड्याळ मार्गदर्शन (Lucky Watch Numerology) -->
+        <div class="card" id="luckyWatchCard">
+          <div class="card-header">
+            <h3><i class="fas fa-clock text-gold"></i> लकी घड्याळ मार्गदर्शन (Lucky Wristwatch Numerology)</h3>
+            <span class="badge" style="background:#0f766e; color:#fff; padding:4px 12px; border-radius:12px; font-size:0.85rem; font-weight:700;">वेळ व भाग्य वृद्धी</span>
+          </div>
+          <div class="card-body">
+            <div id="reportLuckyWatchBox"></div>
           </div>
         </div>
 
@@ -2365,10 +2446,16 @@ document.addEventListener('DOMContentLoaded', () => {
   setupDateInputMask(document.getElementById('p1Dob'));
   setupDateInputMask(document.getElementById('p2Dob'));
 
-  // चालू वर्ष स्वयंचलित सेट करा
-  const currentYear = new Date().getFullYear();
+  // चालू वर्ष व महिना स्वयंचलित सेट करा
+  const nowDate = new Date();
+  const currentYear = nowDate.getFullYear();
+  const currentMonth = nowDate.getMonth() + 1;
   const yearInput = document.getElementById('targetYearInput');
   if (yearInput) yearInput.value = currentYear;
+  const reportYearInput = document.getElementById('reportTargetYear');
+  if (reportYearInput) reportYearInput.value = currentYear;
+  const reportMonthSelect = document.getElementById('reportTargetMonth');
+  if (reportMonthSelect) reportMonthSelect.value = String(currentMonth);
 
   // टॅब स्विचिंग (Tab Navigation)
   const navTabs = document.querySelectorAll('.nav-tab');
@@ -2551,6 +2638,16 @@ function generateKundaliReport(shouldScroll = true) {
       `;
     }
 
+    const elNameCorrBox = document.getElementById('reportNameCorrectionBox');
+    if (elNameCorrBox) {
+      elNameCorrBox.innerHTML = buildNameCorrectionHTML(nameInput, namankData, mulankData.single, bhagyankData.single, 'वैयक्तिक नाव');
+    }
+
+    // चालू व्यवसाय व व्यवसायाच्या नावाची ऊर्जा + करेक्शन
+    const bizTypeInput = document.getElementById('personBusinessType')?.value?.trim() || '';
+    const bizNameInput = document.getElementById('personBusinessName')?.value?.trim() || '';
+    renderBusinessAnalysisDOM(bizTypeInput, bizNameInput, mulankData.single, bhagyankData.single);
+
     // =========================================================================
     // ५. जातकाचे मूळ संयुक्त अंक फलादेश (Native's Core Compound Numbers)
     // =========================================================================
@@ -2694,16 +2791,18 @@ function generateKundaliReport(shouldScroll = true) {
     }
 
     // =========================================================================
-    // ७. चालू वर्षाचे वैयक्तिक वार्षिक वर्षफळ (Personal Year Forecast in Report)
+    // ७. चालू वर्षाचे वैयक्तिक वार्षिक वर्षफळ, चालू महिना व पुढील ३ वर्षे
     // =========================================================================
-    const currentYear = new Date().getFullYear();
-    const pyData = calculatePersonalYear(day, month, currentYear);
+    const nowDt = new Date();
+    const targetYearVal = parseInt(document.getElementById('reportTargetYear')?.value, 10) || nowDt.getFullYear();
+    const targetMonthVal = parseInt(document.getElementById('reportTargetMonth')?.value, 10) || (nowDt.getMonth() + 1);
+    const pyData = calculatePersonalYear(day, month, targetYearVal);
     
     const elPyNum = document.getElementById('reportPyNumber');
     if (elPyNum) elPyNum.textContent = pyData.personalYearNumber;
 
     const elPyLabel = document.getElementById('reportPyYearLabel');
-    if (elPyLabel) elPyLabel.textContent = `वर्ष ${currentYear} चे वैयक्तिक वर्षफळ (Personal Year ${currentYear})`;
+    if (elPyLabel) elPyLabel.textContent = `वर्ष ${targetYearVal} चे वैयक्तिक वर्षफळ (Personal Year ${targetYearVal})`;
 
     const elPyTheme = document.getElementById('reportPyTheme');
     if (elPyTheme) elPyTheme.textContent = pyData.theme;
@@ -2720,11 +2819,14 @@ function generateKundaliReport(shouldScroll = true) {
     const elPyForecast = document.getElementById('reportPyForecast');
     if (elPyForecast) elPyForecast.textContent = pyData.forecast;
 
+    // चालू वैयक्तिक महिना फलादेश
+    renderPersonalMonthDOM(pyData.personalYearNumber, targetYearVal, targetMonthVal);
+
     const nextYearsGrid = document.getElementById('reportPyNextYearsGrid');
     if (nextYearsGrid) {
       const nextYears = [];
       for (let offset = 1; offset <= 3; offset++) {
-        const ny = calculatePersonalYear(day, month, currentYear + offset);
+        const ny = calculatePersonalYear(day, month, targetYearVal + offset);
         nextYears.push(ny);
       }
       nextYearsGrid.innerHTML = nextYears.map(ny => `
@@ -2735,10 +2837,14 @@ function generateKundaliReport(shouldScroll = true) {
               <span class="mini-py-badge">अंक ${ny.personalYearNumber}</span>
             </div>
             <div class="mini-py-theme">${ny.theme}</div>
+            <p class="mini-py-desc">${ny.forecast}</p>
           </div>
         </div>
       `).join('');
     }
+
+    // लकी घड्याळ मार्गदर्शन
+    renderLuckyWatchDOM(mulankData.single, bhagyankData.single);
 
 
     // फलादेश तपशील अपडेट करा
@@ -2998,6 +3104,272 @@ function renderLoShuRepeatedDOM(counts) {
 }
 
 
+
+// =========================================================================
+// ४अ. नेम करेक्शन व शुभ स्पेलिंग सूचना (Shared Helper for Name & Business Name)
+// =========================================================================
+function buildNameCorrectionHTML(rawName, namankData, mulankSingle, bhagyankSingle, contextLabel) {
+  const compMatrix = (typeof KATAKKAR_DATA !== 'undefined' && KATAKKAR_DATA.compatibilityMatrix) ? KATAKKAR_DATA.compatibilityMatrix : {};
+  const m1 = compMatrix[mulankSingle];
+  const m2 = compMatrix[bhagyankSingle];
+  let bestSingles = [];
+  for (let s = 1; s <= 9; s++) {
+    const f1 = m1 && m1.friendly && m1.friendly.includes(s);
+    const f2 = m2 && m2.friendly && m2.friendly.includes(s);
+    if (f1 && f2) bestSingles.push(s);
+  }
+  if (bestSingles.length === 0) {
+    bestSingles = (m1 && m1.friendly) ? [...m1.friendly] : [1, 5, 6];
+  }
+
+  const luckyCompounds = [10, 14, 15, 19, 21, 23, 24, 27, 32, 33, 37, 41, 42, 45, 46, 51, 55, 60];
+  const targetCompounds = luckyCompounds.filter(c => bestSingles.includes(reduceToSingle(c)));
+
+  const currentMatrix = compMatrix[namankData.single];
+  const isFullyBalanced = currentMatrix && currentMatrix.friendly.includes(mulankSingle) && currentMatrix.friendly.includes(bhagyankSingle);
+
+  const hasEnglish = /[A-Za-z]/.test(rawName || '');
+  let suggestionsHtml = '';
+
+  if (hasEnglish && !isFullyBalanced) {
+    const chaldeanAddMap = {
+      1: ['A', 'I', 'Y'],
+      2: ['B', 'K', 'R'],
+      3: ['C', 'G', 'L', 'S'],
+      4: ['D', 'M', 'T'],
+      5: ['E', 'H', 'N'],
+      6: ['U', 'V', 'W'],
+      7: ['O', 'Z'],
+      8: ['F', 'P']
+    };
+    const currComp = namankData.compound || 0;
+    const candidates = [];
+    for (let addVal = 1; addVal <= 8; addVal++) {
+      const newComp = currComp + addVal;
+      const newSingle = reduceToSingle(newComp);
+      if (bestSingles.includes(newSingle) || luckyCompounds.includes(newComp)) {
+        const letters = chaldeanAddMap[addVal] || [];
+        if (letters.length) {
+          const sampleLetter = letters[0];
+          const trimmed = rawName.trim();
+          const lastWordMatch = trimmed.match(/([A-Za-z]+)$/);
+          let sampleSpelling = trimmed + sampleLetter.toLowerCase();
+          if (lastWordMatch) {
+            const lw = lastWordMatch[1];
+            sampleSpelling = trimmed.slice(0, trimmed.length - lw.length) + lw + sampleLetter.toLowerCase();
+          }
+          candidates.push(`<li>+${addVal} गुण (${letters.join('/')} अक्षर जोडल्यास) &rarr; एकूण <strong>${newComp}</strong> (एकल <strong>${newSingle}</strong>) — उदा. <code>${sampleSpelling}</code></li>`);
+        }
+      }
+      if (candidates.length >= 3) break;
+    }
+    suggestionsHtml = candidates.length
+      ? `<ul class="correction-list">${candidates.join('')}</ul>`
+      : `<p class="mb-0">लक्ष्य एकल अंक <strong>${bestSingles.join(', ')}</strong> मिळवण्यासाठी अक्षरांचे मूल्य जुळवून स्पेलिंग दुरुस्त करावे.</p>`;
+  } else if (!hasEnglish) {
+    suggestionsHtml = `
+      <p class="mb-1">
+        <strong>टीप:</strong> अचूक अक्षर-निहाय स्पेलिंग दुरुस्ती (Name Correction) पाहण्यासाठी नाव <strong>इंग्रजी (English)</strong> अक्षरांत प्रविष्ट करा (उदा. <code>Sachin Tendulkar</code>).
+      </p>
+      <p class="mb-0" style="font-size: 0.88rem;">
+        <strong>खाल्डियन अक्षर तक्ता:</strong> १ = A,I,J,Q,Y | २ = B,K,R | ३ = C,G,L,S | ४ = D,M,T | ५ = E,H,N,X | ६ = U,V,W | ७ = O,Z | ८ = F,P
+      </p>
+    `;
+  }
+
+  return `
+    <div class="correction-inner">
+      <h5><i class="fas fa-magic text-gold"></i> ${contextLabel} दुरुस्ती व सुधारणा मार्गदर्शन (Name Correction):</h5>
+      <p class="mb-1">
+        तुमच्या मूलांक <strong>${mulankSingle}</strong> व भाग्यांक <strong>${bhagyankSingle}</strong> साठी सर्वाधिक शुभ एकल नामांक:
+        <strong class="text-gold">${bestSingles.join(', ')}</strong> | शुभ संयुक्त अंक: <strong>${targetCompounds.slice(0, 6).join(', ')}</strong>
+      </p>
+      ${isFullyBalanced
+        ? `<p class="mb-0 text-success"><strong><i class="fas fa-check-circle"></i> सध्याची ऊर्जा १००% संतुलित आहे:</strong> स्पेलिंग बदलण्याची आवश्यकता नाही; हीच ऊर्जा पुढेही उत्तम फळ देईल.</p>`
+        : `<div class="mt-1"><strong>सुचवलेले नेम करेक्शन उपाय:</strong>${suggestionsHtml}</div>`
+      }
+    </div>
+  `;
+}
+
+// =========================================================================
+// ४ब. चालू व्यवसाय व व्यवसायाच्या नावाची ऊर्जा विश्लेषण DOM
+// =========================================================================
+function renderBusinessAnalysisDOM(businessType, businessName, mulankSingle, bhagyankSingle) {
+  const typeBox = document.getElementById('reportBusinessTypeBox');
+  const nameBox = document.getElementById('reportBusinessNameEnergyBox');
+  if (!typeBox || !nameBox) return;
+
+  const BUSINESS_BY_NUM = {
+    1: { fields: 'प्रशासन, स्वतंत्र उद्योग, सरकारी कॉन्ट्रॅक्ट, सोन्या-चांदीचा व्यापार, इव्हेंट मॅनेजमेंट, नेतृत्व व कन्सल्टन्सी', letters: 'A, I, J, Q, Y', tip: 'व्यवसायात स्वतःचा स्वतंत्र ब्रँड तयार करा. ग्राहक सेवेत विश्वास व वक्तशीरपणा ठेवल्यास मोठी प्रगती होते.' },
+    2: { fields: 'डेअरी व पेय व्यवसाय, हॉटेल, समुपदेशन, कला-संगीत, फॅशन, ट्रॅव्हल्स, इम्पोर्ट-एक्सपोर्ट व पार्टनरशिप व्यापार', letters: 'B, K, R', tip: 'भागीदारीत व ग्राहक संबंधात गोडवा ठेवल्यास व्यवसाय झपाट्याने वाढतो. आर्थिक व्यवहार लेखी ठेवा.' },
+    3: { fields: 'शिक्षण व कोचिंग, बँकिंग, फायनान्स, कायदा, प्रकाशन, प्रिंटिंग, सल्लागार सेवा, धार्मिक/आध्यात्मिक साहित्य', letters: 'C, G, L, S', tip: 'ज्ञान व मार्गदर्शनाच्या जोरावर व्यवसायाचा विस्तार करा. कामाचे योग्य नियोजन केल्यास मोठा नफा मिळतो.' },
+    4: { fields: 'तांत्रिक व्यवसाय, आयटी व सॉफ्टवेअर, बांधकाम, रिअल इस्टेट, मशिनरी, ट्रान्सपोर्ट व हार्डवेअर', letters: 'D, M, T', tip: 'शिस्त व आधुनिक तंत्रज्ञानाचा वापर करा. कागदपत्रे व कायदेशीर बाबी अचूक ठेवल्यास व्यवसाय स्थिर राहतो.' },
+    5: { fields: 'व्यापार, किराणा, मार्केटिंग, शेअर बाजार, मीडिया, मोबाईल/इलेक्ट्रॉनिक्स, दलाली, कमिशन व प्रवास उद्योग', letters: 'E, H, N, X', tip: 'संवाद कौशल्य व नेटवर्किंग ही तुमची खरी ताकद आहे. एका वेळी अनेक कामांत ऊर्जा विखुरू देऊ नका.' },
+    6: { fields: 'कापड व गारमेंट्स, ज्वेलरी, सौंदर्यप्रसाधने, हॉटेल-रेस्टॉरंट, इंटिरिअर डिझायनिंग, लक्झरी वस्तू व सिनेमा', letters: 'U, V, W', tip: 'दुकानाची व उत्पादनाची सजावट आकर्षक ठेवा. महिला वर्गाशी निगडित सेवा व दर्जेदार वस्तूंमधून मोठा लाभ होतो.' },
+    7: { fields: 'संशोधन, आयुर्वेद व मेडिकल/फार्मा, ज्योतिष-वास्तू कन्सल्टन्सी, आयटी विश्लेषण, आध्यात्मिक व शैक्षणिक क्षेत्र', letters: 'O, Z', tip: 'गुणवत्ता व सखोल अभ्यासावर भर द्या. उतावीळपणाने गुंतवणूक न करता दीर्घकालीन योजना आखा.' },
+    8: { fields: 'कारखानदारी, लोखंड-स्टील, कोळसा/तेल, रिअल इस्टेट, बांधकाम साहित्य, कायदा, शेती व मोठे उद्योग', letters: 'F, P', tip: 'प्रामाणिकपणा व कठोर मेहनत हे यशाचे सूत्र आहे. कामगार व ग्राहकांशी न्याय्य व्यवहार ठेवल्यास मोठे साम्राज्य उभे राहते.' },
+    9: { fields: 'संरक्षण, सुरक्षा सेवा, स्पोर्ट्स, जिम, मेडिकल/शल्यचिकित्सा, अग्निशमन, कंत्राटी कामे, जमीन व शेती उद्योग', letters: 'A, E, S (१, ५, ३ मित्र अक्षरे)', tip: 'धैर्य व ऊर्जेचा योग्य वापर करा. ग्राहकांशी बोलताना संयम व शांतता ठेवल्यास व्यवसाय सतत वृद्धिंगत होतो.' }
+  };
+
+  const bMul = BUSINESS_BY_NUM[mulankSingle] || BUSINESS_BY_NUM[1];
+  const bBhag = BUSINESS_BY_NUM[bhagyankSingle] || BUSINESS_BY_NUM[1];
+
+  typeBox.innerHTML = `
+    <h4><i class="fas fa-briefcase text-gold"></i> १. चालू व्यवसाय व ग्रह अनुकूलता विश्लेषण:</h4>
+    ${businessType
+      ? `<p class="mb-2"><strong>सध्याचा प्रविष्ट व्यवसाय / क्षेत्र:</strong> <span class="badge badge-gold" style="font-size:0.95rem; padding:3px 10px;">${businessType}</span></p>`
+      : `<p class="mb-2 text-muted"><em>(वरील फॉर्ममध्ये 'चालू व्यवसाय' प्रविष्ट केल्यास येथे व्यवसायाचे नाव व क्षेत्र स्पष्टपणे नोंदवले जाईल.)</em></p>`
+    }
+    <p class="mb-1"><strong>तुमच्या मूलांक (${mulankSingle}) नुसार सर्वोत्तम व्यवसाय क्षेत्रे:</strong> ${bMul.fields}.</p>
+    <p class="mb-1"><strong>भाग्यांक (${bhagyankSingle}) नुसार पूरक व्यवसाय क्षेत्रे:</strong> ${bBhag.fields}.</p>
+    <p class="mb-0"><strong>व्यवसाय वृद्धीसाठी विशेष सल्ला:</strong> ${bMul.tip}</p>
+  `;
+
+  if (!businessName) {
+    nameBox.innerHTML = `
+      <h4><i class="fas fa-bolt text-gold"></i> २. व्यवसायाच्या नावाची ऊर्जा व नेम करेक्शन:</h4>
+      <p class="mb-1">सध्या व्यवसायाचे नाव प्रविष्ट केलेले नाही. तुमच्या व्यवसायाचे / दुकानाचे नाव फॉर्ममध्ये टाकल्यास त्या नावाची खाल्डियन ऊर्जा व स्पेलिंग करेक्शन आपोआप तयार होईल.</p>
+      <p class="mb-0"><strong>नवीन व्यवसायासाठी शुभ आद्याक्षरे (Starting Letters):</strong> <strong class="text-gold">${bMul.letters}</strong> (मूलांक ${mulankSingle} नुसार) आणि <strong class="text-gold">${bBhag.letters}</strong> (भाग्यांक ${bhagyankSingle} नुसार).</p>
+    `;
+    return;
+  }
+
+  const bizNamank = calculateNamank(businessName);
+  const compMatrix = (typeof KATAKKAR_DATA !== 'undefined' && KATAKKAR_DATA.compatibilityMatrix) ? KATAKKAR_DATA.compatibilityMatrix[bizNamank.single] : null;
+  let energyBadge = '';
+  let energyDesc = '';
+  if (compMatrix && compMatrix.friendly.includes(mulankSingle) && compMatrix.friendly.includes(bhagyankSingle)) {
+    energyBadge = '<span class="harmony-badge badge-success"><i class="fas fa-check-circle"></i> अत्यंत शुभ व धनदायक ऊर्जा (100% Lucky)</span>';
+    energyDesc = `व्यवसायाचे नाव '<strong>${businessName}</strong>' (संयुक्त अंक <strong>${bizNamank.compound}</strong> &rarr; एकल <strong>${bizNamank.single}</strong>) हे मालकाच्या मूलांक व भाग्यांकाशी पूर्णपणे मित्र आहे. हे नाव ग्राहकांना आकर्षित करणारे, बाजारपेठेत विश्वास निर्माण करणारे आणि स्थिर नफा देणारे आहे.`;
+  } else if (compMatrix && (compMatrix.friendly.includes(mulankSingle) || compMatrix.friendly.includes(bhagyankSingle))) {
+    energyBadge = '<span class="harmony-badge badge-info"><i class="fas fa-info-circle"></i> मध्यम व स्थिर ऊर्जा (Balanced)</span>';
+    energyDesc = `व्यवसायाचे नाव '<strong>${businessName}</strong>' (संयुक्त अंक <strong>${bizNamank.compound}</strong> &rarr; एकल <strong>${bizNamank.single}</strong>) हे मध्यम स्वरूपाची सकारात्मक ऊर्जा देते. नियमित कष्टाने व्यवसाय स्थिर राहतो, पण स्पेलिंग किरकोळ सुधारल्यास वेगवान प्रगती होऊ शकते.`;
+  } else {
+    energyBadge = '<span class="harmony-badge badge-warning"><i class="fas fa-exclamation-triangle"></i> संघर्षमय ऊर्जा — व्यवसाय नाव दुरुस्ती आवश्यक</span>';
+    energyDesc = `व्यवसायाचे नाव '<strong>${businessName}</strong>' (संयुक्त अंक <strong>${bizNamank.compound}</strong> &rarr; एकल <strong>${bizNamank.single}</strong>) हे मालकाच्या मूलांक (${mulankSingle}) व भाग्यांक (${bhagyankSingle}) शी विरोधाभासी स्पंदन निर्माण करत आहे. त्यामुळे व्यवसायात अनावश्यक अडथळे, येणी अडकणे किंवा ग्राहकांची कमतरता जाणवू शकते. खालीलप्रमाणे स्पेलिंग करेक्शन करणे अत्यंत लाभदायक ठरेल.`;
+  }
+
+  const tilesHtml = (bizNamank.breakdown || []).map(b => `
+    <div class="letter-tile ${b.char === ' ' ? 'space' : ''}">
+      <div class="letter">${b.char === ' ' ? '&nbsp;' : b.char}</div>
+      <div class="value">${b.char === ' ' ? '0' : b.value}</div>
+    </div>
+  `).join('');
+
+  const bizCompInfo = (typeof KATAKKAR_DATA !== 'undefined' && KATAKKAR_DATA.compoundNumbers && KATAKKAR_DATA.compoundNumbers[bizNamank.compound])
+    ? KATAKKAR_DATA.compoundNumbers[bizNamank.compound]
+    : null;
+
+  nameBox.innerHTML = `
+    <h4><i class="fas fa-bolt text-gold"></i> २. व्यवसायाच्या नावाची ऊर्जा ('${businessName}'):</h4>
+    <div class="letter-tiles-wrap">${tilesHtml}</div>
+    <div class="name-sum-bar">
+      <span>व्यवसाय नावाची एकूण बेरीज: <strong class="text-gold" style="font-size: 1.15rem;">${bizNamank.compound}</strong></span>
+      <span class="mx-2">&rarr;</span>
+      <span>एकल अंक: <strong style="background:#8b1538; color:#fff; padding:3px 10px; border-radius:6px; font-size:1.15rem;">${bizNamank.single}</strong></span>
+    </div>
+    <div class="harmony-box">
+      <div class="harmony-top">
+        <span class="harmony-label">व्यवसाय नावाची ऊर्जा स्थिती:</span>
+        ${energyBadge}
+      </div>
+      <div class="harmony-text">${energyDesc}</div>
+      ${bizCompInfo ? `<div class="mt-2" style="font-size:0.9rem;"><strong>संयुक्त अंक ${bizNamank.compound} (${bizCompInfo.title}):</strong> ${bizCompInfo.desc}</div>` : ''}
+    </div>
+    <div class="name-correction-box mt-3">
+      ${buildNameCorrectionHTML(businessName, bizNamank, mulankSingle, bhagyankSingle, 'व्यवसायाचे नाव')}
+    </div>
+  `;
+}
+
+// =========================================================================
+// ४क. चालू वैयक्तिक महिना फलादेश (Personal Month Forecast)
+// =========================================================================
+function renderPersonalMonthDOM(personalYearNum, targetYear, targetMonth) {
+  const box = document.getElementById('reportPersonalMonthBox');
+  if (!box) return;
+
+  const pmSingle = reduceToSingle(personalYearNum + targetMonth);
+  const MONTH_NAMES_MR = ['', 'जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'];
+  const PM_DATA = {
+    1: { planet: 'सूर्य (Sun)', theme: 'नवीन सुरुवात, पुढाकार व निर्णयक्षमता', desc: 'हा महिना नवीन कामे सुरू करण्यासाठी, प्रलंबित निर्णय घेण्यासाठी आणि नेतृत्वाची जबाबदारी स्वीकारण्यासाठी अत्यंत उत्तम आहे. आत्मविश्वास वाढेल व वरिष्ठांकडून सहकार्य मिळेल.' },
+    2: { planet: 'चंद्र (Moon)', theme: 'संयम, भागीदारी व भावनिक समतोल', desc: 'या महिन्यात घाईगडबड न करता शांतपणे काम करणे हिताचे ठरेल. भागीदारी, कौटुंबिक संवाद आणि लहान पण महत्त्वाच्या तपशिलांकडे लक्ष द्यावे. मन शांत ठेवण्यासाठी ध्यान करावे.' },
+    3: { planet: 'गुरू (Jupiter)', theme: 'विस्तार, सर्जनशीलता, शिक्षण व सामाजिक संपर्क', desc: 'नवीन कल्पना, जनसंपर्क, शिक्षण व आर्थिक प्रगतीसाठी हा अत्यंत आनंदी व लाभदायक महिना आहे. सामाजिक कार्यक्रमात सहभाग वाढेल व ओळखींमधून कामाच्या संधी मिळतील.' },
+    4: { planet: 'राहू (Rahu)', theme: 'कठोर परिश्रम, नियोजन व शिस्तबद्ध कामकाज', desc: 'हा महिना कामाचा वेग व जबाबदारी वाढवणारा आहे. शॉर्टकट न घेता व्यवस्थित नियोजन आणि कागदपत्रांची अचूकता जपल्यास स्थिर प्रगती होईल. आरोग्याची काळजी घ्यावी.' },
+    5: { planet: 'बुध (Mercury)', theme: 'बदल, प्रवास, व्यापार व आर्थिक गती', desc: 'व्यवसायात नवीन संधी, प्रवास आणि मार्केटिंगमधून अचानक लाभ होण्याचा हा काळ आहे. अडकलेली कामे वेग घेतील; मात्र महत्त्वाचे करार करताना पूर्ण वाचून स्वाक्षरी करावी.' },
+    6: { planet: 'शुक्र (Venus)', theme: 'कुटुंब सौख्य, सजावट, कला व आर्थिक समृद्धी', desc: 'घरातील सुखसुविधा, वाहन/वस्तू खरेदी आणि कौटुंबिक जबाबदाऱ्या पार पाडण्यासाठी हा शुभ महिना आहे. कला, सौंदर्य व सेवेशी निगडित कामात विशेष यश व धनलाभ होईल.' },
+    7: { planet: 'केतू (Ketu)', theme: 'आत्मपरीक्षण, सखोल अभ्यास व आध्यात्मिक शांतता', desc: 'या महिन्यात बाह्य गोंगाटापेक्षा स्वतःच्या कामाचे व योजनांचे शांतपणे विश्लेषण करावे. नवीन मोठी आर्थिक जोखीम टाळून संशोधन, अभ्यास व अध्यात्माकडे लक्ष दिल्यास लाभ होईल.' },
+    8: { planet: 'शनी (Saturn)', theme: 'आर्थिक आवक, अधिकार व कामाचे ठोस फळ', desc: 'मागील कष्टांचे ठोस आर्थिक फळ व पदोन्नती मिळण्याचा हा शक्तिशाली महिना आहे. कायदेशीर व आर्थिक व्यवहार चोख ठेवावेत; प्रामाणिक मेहनतीला मोठे यश मिळेल.' },
+    9: { planet: 'मंगळ (Mars)', theme: 'पूर्तता, दानधर्म व जुन्या प्रकरणांचा शेवट', desc: 'जुनी अपूर्ण कामे पूर्ण करून नवीन टप्प्याची तयारी करण्याचा हा महिना आहे. राग व उतावीळपणा टाळून गरजूंना मदत केल्यास पुढील महिन्याची सुरुवात अत्यंत शुभ होईल.' }
+  };
+
+  const info = PM_DATA[pmSingle] || PM_DATA[1];
+  const mName = MONTH_NAMES_MR[targetMonth] || `महिना ${targetMonth}`;
+
+  box.innerHTML = `
+    <div class="pm-banner">
+      <div class="pm-num-circle">${pmSingle}</div>
+      <div class="pm-details">
+        <div class="pm-title-row">
+          <strong>${mName} ${targetYear} — वैयक्तिक महिना अंक ${pmSingle}</strong>
+          <span class="badge badge-info">${info.planet}</span>
+        </div>
+        <div class="pm-theme"><strong>मासिक थीम:</strong> ${info.theme}</div>
+        <p class="pm-desc mb-0">${info.desc}</p>
+      </div>
+    </div>
+  `;
+}
+
+// =========================================================================
+// ४ड. लकी घड्याळ मार्गदर्शन (Lucky Wristwatch Numerology)
+// =========================================================================
+function renderLuckyWatchDOM(mulankSingle, bhagyankSingle) {
+  const box = document.getElementById('reportLuckyWatchBox');
+  if (!box) return;
+
+  const WATCH_BY_NUM = {
+    1: { shape: 'गोल (Round) किंवा अष्टकोनी (Octagonal)', dialColor: 'गोल्डन, पिवळा, केशरी किंवा पांढरा (White/Champagne)', strap: 'गोल्डन मेटल चेन किंवा डार्क ब्राऊन लेदर पट्टा', style: 'स्पष्ट आकडे किंवा रोमन डायल (क्लासिक रॉयल लूक)', hand: 'डाव्या किंवा उजव्या हातात (रविवारी सकाळी परिधान सुरू करावे)' },
+    2: { shape: 'गोल (Round) किंवा ओव्हल (Oval)', dialColor: 'चंदेरी (Silver), पांढरा, मोती रंग (Pearl White) किंवा हलका निळा', strap: 'सिल्व्हर मेटल चेन किंवा पांढरा/नेव्ही ब्लू लेदर पट्टा', style: 'सौम्य व आकर्षक डायल (क्रोनोग्राफ किंवा सिम्पल)', hand: 'डाव्या हातात (सोमवारी सकाळी परिधान सुरू करावे)' },
+    3: { shape: 'गोल (Round) किंवा कुशन (Cushion) आकार', dialColor: 'सोनेरी (Gold), क्रीम, पिवळा किंवा केशरी', strap: 'गोल्डन किंवा टू-टोन (Gold + Silver) मेटल पट्टा / ब्राऊन लेदर', style: 'रोमन आकडे असलेले पारंपारिक व प्रतिष्ठित घड्याळ', hand: 'डाव्या हातात (गुरुवारी सकाळी परिधान सुरू करावे)' },
+    4: { shape: 'चौकोनी (Square) किंवा आयताकृती (Rectangular)', dialColor: 'निळा (Royal Blue), ग्रे (Grey) किंवा स्टील कलर', strap: 'सिल्व्हर स्टेनलेस स्टील किंवा डार्क ब्लू/ग्रे पट्टा', style: 'आधुनिक डिजिटल-अ‍ॅनालॉग किंवा मल्टिफंक्शन डायल', hand: 'डाव्या हातात (बुधवारी किंवा शनिवारी परिधान सुरू करावे)' },
+    5: { shape: 'चौकोनी (Square), आयताकृती किंवा स्लिम गोल', dialColor: 'हिरवा (Emerald Green), पांढरा किंवा सिल्व्हर', strap: 'सिल्व्हर मेटल मेश (Mesh) किंवा हिरवा/ब्राऊन लेदर पट्टा', style: 'स्मार्ट, हलके व स्पष्ट अंक असलेले घड्याळ', hand: 'डाव्या हातात (बुधवारी सकाळी परिधान सुरू करावे)' },
+    6: { shape: 'गोल (Round) किंवा स्टायलिश कुशन आकार', dialColor: 'पांढरा, गुलाबी, सिल्व्हर, क्रीम किंवा डायमंड-लूक डायल', strap: 'रोज-गोल्ड (Rose Gold), सिल्व्हर किंवा गोल्डन मेटल चेन', style: 'लक्झरी व आकर्षक डिझायनर डायल', hand: 'डाव्या हातात (शुक्रवारी सकाळी परिधान सुरू करावे)' },
+    7: { shape: 'आयताकृती (Rectangular) किंवा मिनिमल गोल', dialColor: 'पांढरा, ग्रे, हलका पिवळा किंवा सिल्व्हर', strap: 'लेदर (ब्राऊन/ग्रे) किंवा मॅट सिल्व्हर मेटल पट्टा', style: 'साधे, सुटसुटीत व कमी गोंधळ असलेले डायल', hand: 'डाव्या हातात (गुरुवारी किंवा सोमवारी परिधान सुरू करावे)' },
+    8: { shape: 'चौकोनी (Square) किंवा मजबूत गोल स्टील केस', dialColor: 'गडद निळा (Dark Blue), काळा (Black) किंवा ग्रे', strap: 'स्टेनलेस स्टील (Silver/Black) मेटल किंवा काळा लेदर पट्टा', style: 'क्लासिक व मजबूत बिल्ड असलेले घड्याळ', hand: 'डाव्या हातात (शनिवारी सकाळी परिधान सुरू करावे)' },
+    9: { shape: 'गोल (Round) किंवा स्पोर्टी क्रोनोग्राफ', dialColor: 'तांबूस (Copper), मरून, लालसर छटा, गोल्डन किंवा पांढरा', strap: 'गोल्डन/रोज-गोल्ड मेटल किंवा ब्राऊन/टॅन लेदर पट्टा', style: 'ठळक आकडे व स्पोर्टी-रॉयल डायल', hand: 'डाव्या हातात (मंगळवारी सकाळी परिधान सुरू करावे)' }
+  };
+
+  const wMul = WATCH_BY_NUM[mulankSingle] || WATCH_BY_NUM[1];
+  const wBhag = WATCH_BY_NUM[bhagyankSingle] || WATCH_BY_NUM[1];
+
+  box.innerHTML = `
+    <div class="watch-grid">
+      <div class="watch-item">
+        <div class="watch-label"><i class="fas fa-shapes text-gold"></i> शुभ डायल आकार (Dial Shape):</div>
+        <div class="watch-val">${wMul.shape}</div>
+      </div>
+      <div class="watch-item">
+        <div class="watch-label"><i class="fas fa-palette text-gold"></i> शुभ डायल रंग (Dial Color):</div>
+        <div class="watch-val">${wMul.dialColor}</div>
+      </div>
+      <div class="watch-item">
+        <div class="watch-label"><i class="fas fa-link text-gold"></i> शुभ पट्टा / बेल्ट (Strap):</div>
+        <div class="watch-val">${wMul.strap}</div>
+      </div>
+      <div class="watch-item">
+        <div class="watch-label"><i class="fas fa-tachometer-alt text-gold"></i> आकडे व शैली (Dial Style):</div>
+        <div class="watch-val">${wMul.style}</div>
+      </div>
+    </div>
+    <div class="watch-footer-note mt-2">
+      <p class="mb-1"><strong><i class="fas fa-hand-paper text-gold"></i> परिधान विधी:</strong> ${wMul.hand}.</p>
+      <p class="mb-1"><strong><i class="fas fa-star text-gold"></i> भाग्यांक (${bhagyankSingle}) पूरक पर्याय:</strong> भाग्यांकानुसार <strong>${wBhag.dialColor}</strong> रंगाचा किंवा <strong>${wBhag.strap}</strong> असलेले घड्याळही वापरू शकता.</p>
+      <p class="mb-0"><strong><i class="fas fa-exclamation-circle text-warning"></i> महत्त्वाचा नियम:</strong> बंद पडलेले, सेल संपलेले किंवा काच तडकलेले घड्याळ हातात किंवा घरात अजिबात ठेवू नये — यामुळे वेळेची व भाग्याची गती मंदावते.</p>
+    </div>
+  `;
+}
 
 // =========================================================================
 // ४. मोबाईल अंकशास्त्र संक्षिप्त फलादेश DOM
@@ -3683,14 +4055,14 @@ window.addEventListener('DOMContentLoaded', function() {
 if ('caches' in window) {
   caches.keys().then(function(names) {
     names.forEach(function(name) {
-      if (name !== 'ank-jyotish-v8') {
+      if (name !== 'ank-jyotish-v9') {
         caches.delete(name);
       }
     });
   });
 }
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js?v=4.5').then(function(reg) {
+  navigator.serviceWorker.register('./sw.js?v=4.6').then(function(reg) {
     reg.update();
   }).catch(function() {});
 }

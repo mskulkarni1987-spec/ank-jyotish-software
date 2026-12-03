@@ -3341,3 +3341,251 @@ body.handwriting-mode #kundaliReportOutput #guruRemedyCard .card-header h2 {
     color: #ffffff !important;
   }
 }
+
+/* ==========================================================================
+   नेम करेक्शन, व्यवसाय ऊर्जा, मासिक फल व लकी घड्याळ स्टायलिंग
+   ========================================================================== */
+.name-correction-box {
+  background: rgba(180, 138, 28, 0.12);
+  border: 1.5px dashed var(--gold-bright);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.correction-inner h5 {
+  color: var(--gold-bright);
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.correction-list {
+  margin: 6px 0 0 20px;
+  padding: 0;
+  color: #e2e8f0;
+  font-size: 0.92rem;
+}
+
+.correction-list li {
+  margin-bottom: 4px;
+}
+
+.correction-list code {
+  background: rgba(245, 197, 24, 0.2);
+  color: #fde68a;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.pm-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.pm-num-circle {
+  min-width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+}
+
+.pm-details {
+  flex: 1;
+}
+
+.pm-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+  color: #38bdf8;
+  font-size: 1rem;
+}
+
+.pm-theme {
+  color: #fde68a;
+  font-size: 0.94rem;
+  margin-bottom: 5px;
+}
+
+.pm-desc {
+  color: #e2e8f0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.mini-py-desc {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  line-height: 1.48;
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+.watch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.watch-item {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1.5px solid rgba(20, 184, 166, 0.35);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.watch-label {
+  color: #5eead4;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.watch-val {
+  color: #f8fafc;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.watch-footer-note {
+  background: rgba(15, 118, 110, 0.16);
+  border-left: 4px solid #14b8a6;
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+}
+
+/* हस्तलिखित मोडसाठी नवे कार्ड्स (Handwriting Mode overrides) */
+body.handwriting-mode #kundaliReportOutput .name-correction-box,
+body.handwriting-mode #kundaliReportOutput .pm-banner,
+body.handwriting-mode #kundaliReportOutput .watch-item,
+body.handwriting-mode #kundaliReportOutput .watch-footer-note {
+  background: #fffdf4 !important;
+  border-color: #9a3412 !important;
+  color: #1a367c !important;
+}
+
+body.handwriting-mode #kundaliReportOutput .pm-title-row,
+body.handwriting-mode #kundaliReportOutput .pm-theme,
+body.handwriting-mode #kundaliReportOutput .watch-label,
+body.handwriting-mode #kundaliReportOutput .correction-inner h5 {
+  color: #6b1024 !important;
+}
+
+body.handwriting-mode #kundaliReportOutput .pm-desc,
+body.handwriting-mode #kundaliReportOutput .mini-py-desc,
+body.handwriting-mode #kundaliReportOutput .watch-val,
+body.handwriting-mode #kundaliReportOutput .correction-list {
+  color: #1a367c !important;
+}
+
+/* प्रिंटसाठी स्टायलिंग (Print Mode for new cards) */
+@media print {
+  .name-correction-box {
+    background: #fffbeb !important;
+    border: 1px dashed #b45309 !important;
+    padding: 6px 8px !important;
+    margin-top: 5px !important;
+    break-inside: avoid !important;
+  }
+
+  .correction-inner h5 {
+    font-size: 8.5pt !important;
+    color: #8b1538 !important;
+    margin-bottom: 3px !important;
+  }
+
+  .correction-list {
+    color: #1e293b !important;
+    font-size: 8pt !important;
+  }
+
+  .correction-list code {
+    background: #fef3c7 !important;
+    color: #7c1328 !important;
+  }
+
+  #businessAnalysisCard,
+  #luckyWatchCard {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .pm-banner {
+    background: #f0f9ff !important;
+    border: 1px solid #0284c7 !important;
+    padding: 6px 10px !important;
+    gap: 10px !important;
+    break-inside: avoid !important;
+  }
+
+  .pm-num-circle {
+    min-width: 34px !important;
+    height: 34px !important;
+    font-size: 11pt !important;
+  }
+
+  .pm-title-row {
+    color: #0369a1 !important;
+    font-size: 8.8pt !important;
+  }
+
+  .pm-theme {
+    color: #7c1328 !important;
+    font-size: 8.2pt !important;
+  }
+
+  .pm-desc,
+  .mini-py-desc {
+    color: #1e293b !important;
+    font-size: 7.8pt !important;
+    line-height: 1.28 !important;
+  }
+
+  .watch-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+  }
+
+  .watch-item {
+    background: #f0fdfa !important;
+    border: 1px solid #0f766e !important;
+    padding: 5px 8px !important;
+  }
+
+  .watch-label {
+    color: #0f766e !important;
+    font-size: 7.8pt !important;
+  }
+
+  .watch-val {
+    color: #0f172a !important;
+    font-size: 8.2pt !important;
+  }
+
+  .watch-footer-note {
+    background: #f8fafc !important;
+    border-left: 3px solid #0f766e !important;
+    color: #1e293b !important;
+    padding: 5px 8px !important;
+    font-size: 7.8pt !important;
+  }
+}
